@@ -260,11 +260,11 @@
                     <a href="#tony-profile" class="hidden lg:inline-block text-gray-600 hover:text-primary transition font-bold"><i class="fa-solid fa-user-tie mr-1"></i>關於 TONY 老師</a>
                     <a href="#tbsa-workshop" class="hidden md:inline-block text-secondary hover:text-amber-800 transition font-bold bg-amber-50 px-3 py-1 rounded-full">五大表單實作區</a>
                     <a href="#theory-tools" class="hidden lg:inline-block text-gray-600 hover:text-primary transition">SOSTAC®工具箱</a>
-                    <button onclick="openCloudPlansModal()" class="text-sky-700 hover:text-sky-900 font-bold border border-sky-200 px-3 py-1 rounded-full text-xs flex items-center bg-sky-50 transition shadow-sm">
+                    <button onclick="openCloudPlansModal()" class="text-sky-700 hover:text-sky-900 font-bold border border-sky-200 px-3 py-1 rounded-full text-xs flex items-center bg-sky-50 hover:bg-sky-100 transition shadow-sm">
                         <i class="fa-solid fa-cloud-arrow-down mr-1.5"></i>雲端歷史企劃
                     </button>
-                    <button onclick="openModal('modal-api-settings')" class="text-purple-600 hover:text-purple-800 font-bold border border-purple-200 px-3 py-1 rounded-full text-xs flex items-center bg-purple-50 transition">
-                        <i class="fa-solid fa-key mr-1.5"></i>AI 設定
+                    <button onclick="openModal('modal-api-settings')" class="text-purple-600 hover:text-purple-800 font-bold border border-purple-200 px-3 py-1 rounded-full text-xs flex items-center bg-purple-50 hover:bg-purple-100 transition shadow-sm">
+                        <span id="nav-api-status-dot" class="w-2 h-2 rounded-full bg-red-500 mr-1.5"></span><i class="fa-solid fa-key mr-1"></i>AI 設定
                     </button>
                     <!-- Admin Only Button -->
                     <button id="nav-admin-btn" onclick="openAdminDashboard()" class="hidden bg-amber-600 hover:bg-amber-700 text-white font-bold px-3 py-1 rounded-full text-xs flex items-center shadow-sm transition">
@@ -378,10 +378,19 @@
                         <button onclick="openCloudPlansModal()" class="flex-1 md:flex-initial bg-sky-600 text-white px-4 py-2 rounded font-bold hover:bg-sky-700 transition shadow-sm text-sm flex items-center justify-center whitespace-nowrap">
                             <i class="fa-solid fa-clock-rotate-left mr-1.5"></i>歷史企劃查詢 (<span id="cloud-plan-count-badge">0</span>)
                         </button>
+                        <button onclick="loadDemoSamplePlan()" class="bg-amber-100 text-amber-800 border border-amber-300 px-3 py-2 rounded font-bold hover:bg-amber-200 transition shadow-sm text-xs flex items-center justify-center whitespace-nowrap" title="載入範例企劃案快速體驗">
+                            <i class="fa-solid fa-lightbulb mr-1"></i>載入範例
+                        </button>
                         <button onclick="startNewPlanBlank()" class="bg-slate-200 text-slate-700 px-3 py-2 rounded font-bold hover:bg-slate-300 transition shadow-sm text-sm flex items-center justify-center whitespace-nowrap" title="清空目前表單並開新企劃">
                             <i class="fa-solid fa-file-circle-plus"></i>
                         </button>
                     </div>
+                </div>
+
+                <!-- Auto-save & Cloud Status Row -->
+                <div class="flex flex-wrap justify-between items-center text-[11px] text-slate-500 px-1">
+                    <span id="local-autosave-indicator" class="flex items-center gap-1.5"><i class="fa-solid fa-shield-check text-emerald-600"></i>本機即時自動暫存已啟用（重新整理不會遺失進度）</span>
+                    <span class="text-slate-400">支援 5 大表單跨步連動分析</span>
                 </div>
 
                 <!-- Currently Loaded Cloud Plan Status Bar -->
@@ -419,12 +428,12 @@
             </div>
 
             <!-- Tabs -->
-            <div class="flex overflow-x-auto border-b border-gray-200 mb-6 sticky top-16 bg-slate-50 z-40 pb-2">
-                <button class="tab-btn active" onclick="switchTab(1)">STEP 1: 情報/概念分析</button>
-                <button class="tab-btn" onclick="switchTab(2)">STEP 2: 現況分析與目標</button>
-                <button class="tab-btn" onclick="switchTab(3)">STEP 3: STP 市場策略</button>
-                <button class="tab-btn" onclick="switchTab(4)">STEP 4: 戰術與溝通</button>
-                <button class="tab-btn" onclick="switchTab(5)">STEP 5: 一頁企劃書</button>
+            <div class="flex overflow-x-auto border-b border-gray-200 mb-6 sticky top-16 bg-slate-50/95 backdrop-blur z-40 pb-2 gap-1">
+                <button class="tab-btn active flex items-center gap-1.5" onclick="switchTab(1)"><span>STEP 1: 情報/概念分析</span><span id="step-dot-1" class="w-2 h-2 rounded-full bg-slate-300"></span></button>
+                <button class="tab-btn flex items-center gap-1.5" onclick="switchTab(2)"><span>STEP 2: 現況分析與目標</span><span id="step-dot-2" class="w-2 h-2 rounded-full bg-slate-300"></span></button>
+                <button class="tab-btn flex items-center gap-1.5" onclick="switchTab(3)"><span>STEP 3: STP 市場策略</span><span id="step-dot-3" class="w-2 h-2 rounded-full bg-slate-300"></span></button>
+                <button class="tab-btn flex items-center gap-1.5" onclick="switchTab(4)"><span>STEP 4: 戰術與溝通</span><span id="step-dot-4" class="w-2 h-2 rounded-full bg-slate-300"></span></button>
+                <button class="tab-btn flex items-center gap-1.5" onclick="switchTab(5)"><span>STEP 5: 一頁企劃書</span><span id="step-dot-5" class="w-2 h-2 rounded-full bg-slate-300"></span></button>
             </div>
 
             <!-- Workspace -->
@@ -433,20 +442,20 @@
                 <div class="w-full lg:w-1/3 space-y-6 overflow-y-auto max-h-[120vh] p-1 custom-scrollbar">
                     
                     <!-- AI Assistant Panel -->
-                    <div class="bg-purple-50 p-4 rounded-lg border border-purple-200 mb-6 shadow-sm">
-                        <div class="flex justify-between items-center mb-2">
+                    <div class="bg-purple-50 p-4 rounded-xl border border-purple-200 mb-6 shadow-sm">
+                        <div class="flex justify-between items-center mb-2.5">
                             <h4 class="text-purple-800 font-bold flex items-center"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>AI 智能助教 (行銷總監模式)</h4>
                             <span class="text-[10px] bg-purple-200 text-purple-900 px-2 py-0.5 rounded-full font-bold">gemini-3.8-flash</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
-                            <button id="btn-ai-generate" onclick="generateCurrentForm()" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-3 rounded shadow hover:shadow-lg transition text-xs flex flex-col items-center justify-center">
+                            <button id="btn-ai-generate" onclick="generateCurrentForm()" class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-3 rounded-lg shadow hover:shadow-lg transition text-xs flex flex-col items-center justify-center">
                                 <i class="fa-solid fa-pen-nib mb-1 text-base"></i>生成此表單初稿
                             </button>
-                            <button onclick="startOralExam()" class="bg-white border-2 border-purple-600 text-purple-700 font-bold py-3 rounded shadow hover:bg-purple-50 transition text-xs flex flex-col items-center justify-center">
+                            <button onclick="startOralExam()" class="bg-white border-2 border-purple-600 text-purple-700 font-bold py-3 rounded-lg shadow hover:bg-purple-50 transition text-xs flex flex-col items-center justify-center">
                                 <i class="fa-solid fa-user-tie mb-1 text-base"></i>模擬口試 (3關)
                             </button>
                         </div>
-                        <p class="text-[10px] text-purple-500 mt-2 text-center">*AI 將依據最新市場趨勢與 Step 1 內容進行專業連動規劃。</p>
+                        <p class="text-[10px] text-purple-600 mt-2 text-center font-medium">*AI 將依據最新市場趨勢與前期表單內容進行全案邏輯連動規劃。</p>
                     </div>
 
                     <!-- Input Forms -->
@@ -598,6 +607,17 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Quick Step Navigation Footer -->
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-200">
+                        <button type="button" id="btn-prev-step" onclick="if(currentTab>1) switchTab(currentTab-1)" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-600 transition flex items-center gap-1.5 disabled:opacity-40">
+                            <i class="fa-solid fa-arrow-left"></i> 上一步表單
+                        </button>
+                        <span id="step-indicator-label" class="text-xs font-bold text-slate-400">STEP 1 / 5</span>
+                        <button type="button" id="btn-next-step" onclick="if(currentTab<5) switchTab(currentTab+1)" class="px-3.5 py-2 rounded-lg bg-primary hover:bg-slate-800 text-xs font-bold text-white transition flex items-center gap-1.5 disabled:opacity-40">
+                            下一步表單 <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- RIGHT: Preview Panel -->
@@ -737,13 +757,19 @@
             </div>
             <div class="p-4 border-t bg-white rounded-b-xl">
                 <div id="exam-controls" class="text-center">
-                    <button onclick="initOralExam()" class="bg-purple-600 text-white font-bold py-2 px-6 rounded-full hover:bg-purple-700 transition shadow-lg">
+                    <button onclick="initOralExam()" class="bg-purple-600 text-white font-bold py-2.5 px-6 rounded-full hover:bg-purple-700 transition shadow-lg">
                         <i class="fa-solid fa-play mr-2"></i>開始口試 (3 Questions)
                     </button>
                 </div>
                 <div id="exam-input-area" class="hidden flex gap-2">
-                    <input type="text" id="exam-user-input" class="flex-1 border border-gray-300 rounded-full px-4 py-2 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none" placeholder="請輸入您的回答..." onkeypress="if(event.key==='Enter') sendReplyToExaminer()">
-                    <button onclick="sendReplyToExaminer()" id="btn-send-reply" class="bg-purple-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-purple-700 transition"><i class="fa-solid fa-paper-plane"></i></button>
+                    <input type="text" id="exam-user-input" class="flex-1 border border-gray-300 rounded-full px-4 py-2 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none text-sm" placeholder="請輸入您的回答..." onkeypress="if(event.key==='Enter') sendReplyToExaminer()">
+                    <button onclick="sendReplyToExaminer()" id="btn-send-reply" class="bg-purple-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-purple-700 transition flex-shrink-0"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+                <div id="exam-finish-area" class="hidden text-center py-1 flex items-center justify-center gap-3">
+                    <span class="text-xs text-slate-500 font-bold">口試結束！您可以根據考官建議修改表單，或重新挑戰。</span>
+                    <button onclick="initOralExam()" class="bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold py-1.5 px-4 rounded-full text-xs transition">
+                        <i class="fa-solid fa-rotate-right mr-1"></i>重新開始口試
+                    </button>
                 </div>
             </div>
         </div>
@@ -755,11 +781,22 @@
             <div class="modal-body">
                 <button onclick="closeModal('modal-api-settings')" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 text-2xl transition"><i class="fa-solid fa-xmark"></i></button>
                 <h2 class="text-xl font-bold text-primary mb-2 flex items-center"><i class="fa-solid fa-robot mr-2 text-purple-600"></i> AI 智能設定</h2>
-                <p class="text-xs text-purple-700 bg-purple-50 px-3 py-1.5 rounded mb-4 font-medium">目前綁定模型：<code class="font-bold">gemini-3.8-flash</code></p>
-                <p class="text-sm text-gray-600 mb-4">請輸入您的 Google Gemini API Key。</p>
-                <div class="mb-4"><label class="block text-sm font-bold text-gray-700 mb-2">Gemini API Key</label><input type="password" id="gemini-api-key" class="w-full border border-gray-300 rounded p-2 text-sm focus:border-purple-500" placeholder="Paste Key here..."></div>
-                <button onclick="saveApiKey()" class="w-full bg-purple-600 text-white font-bold py-2 rounded hover:bg-purple-700 transition">儲存設定</button>
-                <p class="text-xs text-gray-400 mt-4 text-center">沒有 Key? <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-purple-600 hover:underline">Google AI Studio</a></p>
+                <p class="text-xs text-purple-700 bg-purple-50 px-3 py-1.5 rounded mb-4 font-medium border border-purple-200">目前指定模型：<code class="font-bold">gemini-3.8-flash</code></p>
+                <p class="text-sm text-gray-600 mb-4">請輸入您的 Google Gemini API Key（金鑰僅儲存於您的瀏覽器本機端）。</p>
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Gemini API Key</label>
+                    <div class="relative">
+                        <input type="password" id="gemini-api-key" class="w-full border border-gray-300 rounded-lg p-2.5 pr-10 text-sm focus:border-purple-500 focus:outline-none" placeholder="AIzaSy...">
+                        <button type="button" onclick="togglePasswordVisibility('gemini-api-key', 'eye-api-key')" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700">
+                            <i id="eye-api-key" class="fa-solid fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="saveApiKey()" class="flex-1 bg-purple-600 text-white font-bold py-2.5 rounded-lg hover:bg-purple-700 transition shadow">儲存設定</button>
+                    <button onclick="clearApiKey()" class="px-3 py-2.5 bg-slate-100 text-slate-600 font-bold rounded-lg hover:bg-red-50 hover:text-red-600 transition text-xs">清除</button>
+                </div>
+                <p class="text-xs text-gray-400 mt-4 text-center">沒有 Key? 前往 <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-purple-600 font-bold hover:underline">Google AI Studio</a> 免費申請</p>
             </div>
         </div>
     </div>
@@ -1459,6 +1496,8 @@
             window.renderForm3();
             window.renderForm4();
             window.renderForm5();
+            if (window.saveDraftToLocal) window.saveDraftToLocal();
+            if (window.updateStepCompletionDots) window.updateStepCompletionDots();
         }
 
         function updateCurrentCloudStatusBar(planId, projectName, updatedAtFormatted) {
@@ -1656,16 +1695,16 @@
                         <div class="space-y-1.5 flex-1 overflow-hidden">
                             <div class="flex flex-wrap items-center gap-2">
                                 ${isCurrent ? `<span class="text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded-full font-bold">目前編輯中</span>` : ''}
-                                <span class="text-sm font-black text-primary">${p.projectName || '(未命名企劃案)'}</span>
+                                <span class="text-sm font-black text-primary">${escapeHtml(p.projectName || '(未命名企劃案)')}</span>
                                 <span class="text-[11px] bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded-full font-bold">已完成 ${stepCount}/5 表單</span>
                             </div>
                             <p class="text-xs text-slate-600 truncate">
-                                <strong class="text-secondary">商品/服務：</strong>${p.productName || '未填寫'}
+                                <strong class="text-secondary">商品/服務：</strong>${escapeHtml(p.productName || '未填寫')}
                             </p>
                             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400">
-                                <span><i class="fa-regular fa-clock mr-1"></i>最後更新：${timeDisplay}</span>
-                                <span><i class="fa-regular fa-user mr-1"></i>建立者：${p.userName || p.userEmail || '會員'}</span>
-                                ${fd.f1_title ? `<span class="text-slate-500 truncate max-w-xs"><i class="fa-solid fa-tag mr-1"></i>副標：${fd.f1_title}</span>` : ''}
+                                <span><i class="fa-regular fa-clock mr-1"></i>最後更新：${escapeHtml(timeDisplay)}</span>
+                                <span><i class="fa-regular fa-user mr-1"></i>建立者：${escapeHtml(p.userName || p.userEmail || '會員')}</span>
+                                ${fd.f1_title ? `<span class="text-slate-500 truncate max-w-xs"><i class="fa-solid fa-tag mr-1"></i>副標：${escapeHtml(fd.f1_title)}</span>` : ''}
                             </div>
                         </div>
                         <div class="flex items-center gap-2 self-end md:self-center flex-shrink-0">
@@ -1690,6 +1729,23 @@
             }
 
             applyFormValuesToUI(target.formData || {});
+            // 同步還原雲端儲存的文字型附件檔案
+            if (Array.isArray(target.attachmentsMeta) && target.attachmentsMeta.length > 0) {
+                window.uploadedFiles = target.attachmentsMeta
+                    .filter(a => a.isText && a.textContent)
+                    .map((a, i) => ({
+                        id: 'cloud_att_' + Date.now() + '_' + i,
+                        name: a.name,
+                        size: a.size || 0,
+                        mimeType: a.mimeType || 'text/plain',
+                        isText: true,
+                        textContent: a.textContent,
+                        data: null,
+                        previewUrl: null
+                    }));
+                if (window.renderUploadedFiles) window.renderUploadedFiles();
+            }
+
             const timeDisplay = target.updatedAtFormatted || (target.updatedAt ? new Date(target.updatedAt).toLocaleString('zh-TW', { hour12: false }) : '');
             updateCurrentCloudStatusBar(target.planId, target.projectName, timeDisplay);
 
@@ -1995,7 +2051,7 @@
                 showToast("請先點擊「產出 AI 分析報告」後再匯出 Word 檔！", "error");
                 return;
             }
-            const preHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>TBSA AI 營運分析報告</title><style>body{font-family:'Microsoft JhengHei',sans-serif;line-height:1.7;color:#1e293b;padding:20px;} h2{color:#0f172a;border-bottom:2px solid #0f172a;padding-bottom:8px;} h3{color:#b45309;margin-top:18px;} ul{margin-left:20px;}</style></head><body><h2>TBSA 商務企劃能力進階檢定實戰系統 - AI 營運分析報告</h2><p><strong>統計區間：</strong>${startStr} 至 ${endStr}</p><hr>`;
+            const preHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>TBSA AI 營運分析報告</title><style>body{font-family:'Microsoft JhengHei',sans-serif;line-height:1.7;color:#1e293b;padding:20px;} h2{color:#0f172a;border-bottom:2px solid #0f172a;padding:8px;} h3{color:#b45309;margin-top:18px;} ul{margin-left:20px;}</style></head><body><h2>TBSA 商務企劃能力進階檢定實戰系統 - AI 營運分析報告</h2><p><strong>統計區間：</strong>${startStr} 至 ${endStr}</p><hr>`;
             const postHtml = `</body></html>`;
             const blob = new Blob(['\ufeff', preHtml + reportBox.innerHTML + postHtml], { type: 'application/msword' });
             const url = URL.createObjectURL(blob);
@@ -2010,9 +2066,20 @@
     </script>
 
     <script>
-        // --- Core Variables ---
+        // --- Core Variables (Bound to window for Module Interoperability) ---
         let currentTab = 1;
-        let uploadedFiles = []; // Array of { id, name, size, mimeType, data (base64), isText, textContent, previewUrl }
+        window.uploadedFiles = []; // Array of { id, name, size, mimeType, data (base64), isText, textContent, previewUrl }
+        let uploadedFiles = window.uploadedFiles;
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        window.escapeHtml = escapeHtml;
 
         // --- Multimodal File Upload & Management ---
         function formatFileSize(bytes) {
@@ -2095,15 +2162,17 @@
         }
 
         function removeUploadedFile(fileId) {
-            const target = uploadedFiles.find(f => f.id === fileId);
-            uploadedFiles = uploadedFiles.filter(f => f.id !== fileId);
+            const target = window.uploadedFiles.find(f => f.id === fileId);
+            window.uploadedFiles = window.uploadedFiles.filter(f => f.id !== fileId);
+            uploadedFiles = window.uploadedFiles;
             renderUploadedFiles();
             if (target) showToast(`已刪除附件「${target.name}」`, 'info');
         }
 
         function clearAllUploadedFiles() {
-            if (!uploadedFiles.length) return;
-            uploadedFiles = [];
+            if (!window.uploadedFiles.length) return;
+            window.uploadedFiles = [];
+            uploadedFiles = window.uploadedFiles;
             renderUploadedFiles();
             showToast('已清空所有上傳的背景資料檔案', 'info');
         }
@@ -2115,7 +2184,7 @@
 
             if (!listEl) return;
 
-            if (uploadedFiles.length === 0) {
+            if (window.uploadedFiles.length === 0) {
                 countEl.innerText = '目前無附件';
                 countEl.className = 'text-[11px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full font-bold';
                 clearBtn.classList.add('hidden');
@@ -2126,14 +2195,15 @@
                 return;
             }
 
-            countEl.innerText = `已載入 ${uploadedFiles.length} 個附件`;
+            countEl.innerText = `已載入 ${window.uploadedFiles.length} 個附件`;
             countEl.className = 'text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold';
             clearBtn.classList.remove('hidden');
 
-            listEl.innerHTML = uploadedFiles.map(file => {
+            listEl.innerHTML = window.uploadedFiles.map(file => {
                 const iconClass = getFileIcon(file.mimeType, file.name);
+                const safeName = escapeHtml(file.name);
                 const thumbHtml = file.previewUrl
-                    ? `<img src="${file.previewUrl}" alt="${file.name}" class="w-9 h-9 rounded object-cover border border-gray-200 flex-shrink-0">`
+                    ? `<img src="${file.previewUrl}" alt="${safeName}" class="w-9 h-9 rounded object-cover border border-gray-200 flex-shrink-0">`
                     : `<div class="w-9 h-9 rounded bg-slate-100 flex items-center justify-center flex-shrink-0 border border-slate-200"><i class="fa-solid ${iconClass} text-lg"></i></div>`;
 
                 return `
@@ -2141,7 +2211,7 @@
                         <div class="flex items-center gap-2.5 overflow-hidden pr-2">
                             ${thumbHtml}
                             <div class="overflow-hidden">
-                                <p class="text-xs font-bold text-slate-700 truncate" title="${file.name}">${file.name}</p>
+                                <p class="text-xs font-bold text-slate-700 truncate" title="${safeName}">${safeName}</p>
                                 <p class="text-[10px] text-slate-400">${formatFileSize(file.size)}</p>
                             </div>
                         </div>
@@ -2185,6 +2255,92 @@
             document.getElementById(`input-form-${tabIndex}`).classList.remove('hidden');
             document.querySelectorAll('.tbsa-form-preview').forEach(el => el.classList.add('hidden'));
             document.getElementById(`preview-form-${tabIndex}`).classList.remove('hidden');
+
+            // Update bottom navigation buttons
+            const prevBtn = document.getElementById('btn-prev-step');
+            const nextBtn = document.getElementById('btn-next-step');
+            const stepLbl = document.getElementById('step-indicator-label');
+            if (prevBtn) prevBtn.disabled = (tabIndex === 1);
+            if (nextBtn) nextBtn.disabled = (tabIndex === 5);
+            if (stepLbl) stepLbl.innerText = `STEP ${tabIndex} / 5`;
+            updateStepCompletionDots();
+        }
+
+        function updateStepCompletionDots() {
+            const checks = [
+                ['f1_purpose', 'f1_title', 'f1_competitor'],
+                ['f2_s', 'f2_so', 'f2_strat_goal'],
+                ['f3_seg_a_name', 'f3_target', 'f3_statement'],
+                ['f4_product', 'f4_a_act', 'f4_act_act'],
+                ['f5_why', 'f5_what', 'f5_how']
+            ];
+            checks.forEach((fields, idx) => {
+                const dot = document.getElementById(`step-dot-${idx + 1}`);
+                if (!dot) return;
+                const filledCount = fields.filter(id => (document.getElementById(id)?.value || '').trim().length > 0).length;
+                if (filledCount === fields.length) {
+                    dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                    dot.title = '此表單核心欄位已填寫';
+                } else if (filledCount > 0) {
+                    dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                    dot.title = '填寫進行中';
+                } else {
+                    dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+                    dot.title = '尚未填寫';
+                }
+            });
+        }
+        window.updateStepCompletionDots = updateStepCompletionDots;
+
+        // LocalStorage Draft Auto-Save
+        function saveDraftToLocal() {
+            try {
+                const allIds = [
+                    'global_project_name', 'global_product_name',
+                    'f1_purpose', 'f1_title', 'f1_competitor', 'f1_ext_pol', 'f1_ext_eco', 'f1_ext_soc', 'f1_ext_tec', 'f1_consumer', 'f1_industry', 'f1_internal',
+                    'f2_s', 'f2_w', 'f2_o', 'f2_t', 'f2_so', 'f2_wo', 'f2_st', 'f2_wt', 'f2_countermeasures', 'f2_strat_goal', 'f2_outcome_goal', 'f2_obstacle',
+                    'f3_seg_a_name', 'f3_seg_a_var', 'f3_seg_a_jtbd', 'f3_seg_a_demo', 'f3_seg_b_name', 'f3_seg_b_var', 'f3_seg_b_jtbd', 'f3_seg_b_demo', 'f3_seg_c_name', 'f3_seg_c_var', 'f3_seg_c_jtbd', 'f3_seg_c_demo', 'f3_target', 'f3_features', 'f3_positioning_pain', 'f3_positioning_gain', 'f3_statement',
+                    'f4_product', 'f4_price', 'f4_place', 'f4_promotion', 'f4_people', 'f4_process', 'f4_physical', 'f4_a_act', 'f4_a_goal', 'f4_a_budget', 'f4_i_act', 'f4_i_goal', 'f4_i_budget', 'f4_d_act', 'f4_d_goal', 'f4_d_budget', 'f4_act_act', 'f4_act_goal', 'f4_act_budget', 'f4_s_act', 'f4_s_goal', 'f4_s_budget',
+                    'f5_why', 'f5_what', 'f5_how', 'f5_who', 'f5_cost'
+                ];
+                const draft = {};
+                allIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) draft[id] = el.value;
+                });
+                localStorage.setItem('tbsa_local_draft_v44', JSON.stringify(draft));
+                const ind = document.getElementById('local-autosave-indicator');
+                if (ind) {
+                    const t = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+                    ind.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-600"></i>本機草稿已自動暫存 (${t})`;
+                }
+            } catch (e) {}
+        }
+        window.saveDraftToLocal = saveDraftToLocal;
+
+        function restoreDraftFromLocal() {
+            try {
+                const raw = localStorage.getItem('tbsa_local_draft_v44');
+                if (!raw) return;
+                const draft = JSON.parse(raw);
+                Object.keys(draft).forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && draft[id]) el.value = draft[id];
+                });
+            } catch (e) {}
+        }
+
+        function loadDemoSamplePlan() {
+            document.getElementById('global_project_name').value = '2025 EcoLife 綠生活減碳點數生態圈行銷企劃';
+            document.getElementById('global_product_name').value = 'EcoLife 減碳生活 APP (主辦：永續發展聯盟 / 預算：500萬 / 限制：需整合線上遊戲化任務與線下商圈環保門市兌點)';
+            document.getElementById('f1_purpose').value = '解決民眾環保行為缺乏即時正向回饋的痛點，透過碳足跡數據化與點數變現機制，於首年達成 30 萬活躍會員下載與 1,000 家綠色特約門市串聯。';
+            document.getElementById('f1_title').value = '刷出你的綠實力！EcoLife 讓每一次減碳都變現';
+            document.getElementById('f1_competitor').value = '1. 環保集點 (政府平台)：公信力高但介面較傳統、合作兌換通路偏少。\n2. 品牌自建會員 APP (如超商環保杯折抵)：黏著度高但僅限單一通路，無法跨界累積碳資產。';
+            updateAllTitles();
+            renderForm1();
+            saveDraftToLocal();
+            updateStepCompletionDots();
+            showToast('已載入範例企劃案！您可直接點擊左側「生成此表單初稿」體驗 AI 全案規劃。', 'success');
         }
 
         function updateAllTitles() {
@@ -2192,6 +2348,7 @@
             const prodName = document.getElementById('global_product_name').value || '(未設定商品名稱)';
             document.querySelectorAll('.preview-project-name').forEach(el => el.innerText = projName);
             document.querySelectorAll('.preview-product-name').forEach(el => el.innerText = prodName);
+            saveDraftToLocal();
         }
 
         // --- Render Functions ---
@@ -2199,60 +2356,118 @@
             const ids = ['f1_purpose', 'f1_title', 'f1_competitor', 'f1_ext_pol', 'f1_ext_eco', 'f1_ext_soc', 'f1_ext_tec', 'f1_consumer', 'f1_industry', 'f1_internal'];
             const pIds = ['p1_purpose', 'p1_title', 'p1_competitor', 'p1_pol', 'p1_eco', 'p1_soc', 'p1_tec', 'p1_consumer', 'p1_industry', 'p1_internal'];
             ids.forEach((id, i) => { const el = document.getElementById(id); if(el) document.getElementById(pIds[i]).innerText = el.value; });
+            saveDraftToLocal();
+            updateStepCompletionDots();
         }
         function renderForm2() {
             const ids = ['f2_s', 'f2_w', 'f2_o', 'f2_t', 'f2_so', 'f2_wo', 'f2_st', 'f2_wt', 'f2_countermeasures', 'f2_strat_goal', 'f2_outcome_goal', 'f2_obstacle'];
             const pIds = ['p2_s', 'p2_w', 'p2_o', 'p2_t', 'p2_so', 'p2_wo', 'p2_st', 'p2_wt', 'p2_countermeasures', 'p2_strat_goal', 'p2_outcome_goal', 'p2_obstacle'];
             ids.forEach((id, i) => document.getElementById(pIds[i]).innerText = document.getElementById(id).value);
+            saveDraftToLocal();
+            updateStepCompletionDots();
         }
         function renderForm3() {
             const ids = ['f3_seg_a_name', 'f3_seg_a_var', 'f3_seg_a_jtbd', 'f3_seg_a_demo', 'f3_seg_b_name', 'f3_seg_b_var', 'f3_seg_b_jtbd', 'f3_seg_b_demo', 'f3_seg_c_name', 'f3_seg_c_var', 'f3_seg_c_jtbd', 'f3_seg_c_demo', 'f3_target', 'f3_features', 'f3_positioning_pain', 'f3_positioning_gain', 'f3_statement'];
             const pIds = ['p3_seg_a_name', 'p3_seg_a_var', 'p3_seg_a_jtbd', 'p3_seg_a_demo', 'p3_seg_b_name', 'p3_seg_b_var', 'p3_seg_b_jtbd', 'p3_seg_b_demo', 'p3_seg_c_name', 'p3_seg_c_var', 'p3_seg_c_jtbd', 'p3_seg_c_demo', 'p3_target', 'p3_features', 'p3_positioning_pain', 'p3_positioning_gain', 'p3_statement'];
             ids.forEach((id, i) => document.getElementById(pIds[i]).innerText = document.getElementById(id).value);
+            saveDraftToLocal();
+            updateStepCompletionDots();
         }
         function renderForm4() {
             const p7 = ['product', 'price', 'place', 'promotion', 'people', 'process', 'physical'];
             p7.forEach(k => document.getElementById(`p4_${k}`).innerText = document.getElementById(`f4_${k}`).value);
             const aidas = ['a', 'i', 'd', 'act', 's']; const cols = ['act', 'goal', 'budget'];
             aidas.forEach(row => { cols.forEach(col => { document.getElementById(`p4_${row}_${col}`).innerText = document.getElementById(`f4_${row}_${col}`).value; }); });
+            saveDraftToLocal();
+            updateStepCompletionDots();
         }
         function renderForm5() {
             const ids = ['f5_why', 'f5_what', 'f5_how', 'f5_who', 'f5_cost'];
             const pIds = ['p5_why', 'p5_what', 'p5_how', 'p5_who', 'p5_cost'];
             ids.forEach((id, i) => document.getElementById(pIds[i]).innerText = document.getElementById(id).value);
+            saveDraftToLocal();
+            updateStepCompletionDots();
         }
 
-        // --- Helper: Get Step 1 Context ---
+        // --- Helper: Get Cumulative Context from Previous Steps (Step 1 ~ Step 4) ---
         function getStep1Context() {
-            const purpose = document.getElementById('f1_purpose').value || '';
-            const competitor = document.getElementById('f1_competitor').value || '';
-            const consumer = document.getElementById('f1_consumer').value || '';
-            
-            if(!purpose && !competitor) return ''; // No context yet
+            const chunks = [];
+            const purpose = document.getElementById('f1_purpose')?.value || '';
+            const competitor = document.getElementById('f1_competitor')?.value || '';
+            const consumer = document.getElementById('f1_consumer')?.value || '';
+            const internal = document.getElementById('f1_internal')?.value || '';
+            if (purpose || competitor || consumer) {
+                chunks.push(`[Step 1 情報分析摘要] 企劃目的: ${purpose} | 競品: ${competitor} | 消費者: ${consumer} | 內部資源: ${internal}`);
+            }
 
-            return `
-            [Context from Step 1 Analysis]
-            Project Goal: ${purpose}
-            Competitor Analysis: ${competitor}
-            Consumer Insights: ${consumer}
-            (Ensure consistency with the above analysis in your response.)
-            `;
+            if (currentTab >= 3) {
+                const swotCounter = document.getElementById('f2_countermeasures')?.value || '';
+                const stratGoal = document.getElementById('f2_strat_goal')?.value || '';
+                const outcomeGoal = document.getElementById('f2_outcome_goal')?.value || '';
+                if (swotCounter || stratGoal || outcomeGoal) {
+                    chunks.push(`[Step 2 策略目標摘要] 核心對策: ${swotCounter} | 策略目標: ${stratGoal} | 成果KPI: ${outcomeGoal}`);
+                }
+            }
+
+            if (currentTab >= 4) {
+                const target = document.getElementById('f3_target')?.value || '';
+                const statement = document.getElementById('f3_statement')?.value || '';
+                if (target || statement) {
+                    chunks.push(`[Step 3 STP定位摘要] 目標市場: ${target} | 定位聲明: ${statement}`);
+                }
+            }
+
+            if (currentTab === 5) {
+                const prod = document.getElementById('f4_product')?.value || '';
+                const promo = document.getElementById('f4_promotion')?.value || '';
+                const aAct = document.getElementById('f4_a_act')?.value || '';
+                const actAct = document.getElementById('f4_act_act')?.value || '';
+                if (prod || promo || aAct) {
+                    chunks.push(`[Step 4 7P與AIDAS摘要] 產品: ${prod} | 推廣: ${promo} | 引起注意: ${aAct} | 促動成交: ${actAct}`);
+                }
+            }
+
+            return chunks.length ? chunks.join('\n') + '\n(請務必確保本表單與上述前期策略環環相扣、前後邏輯一致！)' : '';
         }
 
-        // --- AI API (Updated to gemini-3.8-flash & Multimodal Parts) ---
+        // --- AI API (Using gemini-3.8-flash & Multimodal Parts) ---
+        function updateApiStatusBadge() {
+            const dot = document.getElementById('nav-api-status-dot');
+            if (!dot) return;
+            const k = (localStorage.getItem('gemini_api_key') || '').trim();
+            if (k) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 mr-1.5';
+                dot.title = 'API Key 已設定';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-red-500 mr-1.5 animate-pulse';
+                dot.title = '尚未設定 API Key';
+            }
+        }
+
         function saveApiKey() {
-            const key = document.getElementById('gemini-api-key').value;
+            const key = document.getElementById('gemini-api-key').value.trim();
             if(key) { 
                 localStorage.setItem('gemini_api_key', key); 
-                showToast('API Key 已儲存！', 'success'); 
+                updateApiStatusBadge();
+                showToast('API Key 已儲存！目前綁定 gemini-3.8-flash', 'success'); 
                 closeModal('modal-api-settings'); 
             } else {
                 showToast('請輸入有效的 API Key', 'error');
             }
         }
+
+        function clearApiKey() {
+            localStorage.removeItem('gemini_api_key');
+            document.getElementById('gemini-api-key').value = '';
+            updateApiStatusBadge();
+            showToast('已清除本機儲存的 API Key', 'info');
+        }
+
         window.addEventListener('load', () => { 
             const k=localStorage.getItem('gemini_api_key'); 
             if(k) document.getElementById('gemini-api-key').value=k; 
+            updateApiStatusBadge();
+            restoreDraftFromLocal();
             updateAllTitles();
             renderUploadedFiles();
             renderForm1(); renderForm2(); renderForm3(); renderForm4(); renderForm5();
@@ -2260,7 +2475,7 @@
         });
 
         async function callGeminiAPI(prompt, forceJson = true, includeAttachments = true) {
-            const apiKey = localStorage.getItem('gemini_api_key');
+            const apiKey = (localStorage.getItem('gemini_api_key') || '').trim();
             if(!apiKey) { 
                 showToast('請先輸入 Gemini API Key', 'error'); 
                 openModal('modal-api-settings'); 
@@ -2271,8 +2486,8 @@
             const parts = [{ text: prompt }];
 
             // Attach uploaded multimodal files to the request parts
-            if (includeAttachments && uploadedFiles.length > 0) {
-                uploadedFiles.forEach((f, idx) => {
+            if (includeAttachments && window.uploadedFiles.length > 0) {
+                window.uploadedFiles.forEach((f, idx) => {
                     if (f.isText && f.textContent) {
                         parts.push({
                             text: `\n\n--- [上傳背景資料檔案 ${idx + 1}: ${f.name}] ---\n${f.textContent}\n--- [檔案結束] ---`
@@ -2304,6 +2519,7 @@
                 return null; 
             }
         }
+        window.callGeminiAPI = callGeminiAPI;
 
         // Explain Modal Content
         async function callGeminiExplain(topic, outputId) {
@@ -2438,14 +2654,30 @@
             const element = document.getElementById(`preview-form-${currentTab}`);
             element.style.background = 'white'; element.classList.remove('hidden');
             try {
-                showToast("正在產生 PDF...", "info");
-                const canvas = await html2canvas(element, { scale: 2 });
+                showToast("正在產生高解析度 PDF...", "info");
+                const canvas = await html2canvas(element, { scale: 2, useCORS: true });
                 const imgData = canvas.toDataURL('image/png');
                 const pdf = new jsPDF('p', 'mm', 'a4');
                 const imgProps = pdf.getImageProperties(imgData);
-                const pdfWidth = pdf.internal.pageSize.getWidth();
-                const imgHeight = (imgProps.height * pdfWidth) / imgProps.width;
-                pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, imgHeight);
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                const imgWidth = pageWidth;
+                const imgHeight = (imgProps.height * imgWidth) / imgProps.width;
+
+                let heightLeft = imgHeight;
+                let position = 0;
+
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+
+                // 自動支援超長內容跨頁裁切，避免單頁內容被切斷
+                while (heightLeft > 5) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+
                 pdf.save(`TBSA_Form_${currentTab}.pdf`);
                 showToast("PDF 匯出成功！", "success");
                 if (window.recordUserActivity) window.recordUserActivity(`匯出 Step ${currentTab} 表單 PDF`);
@@ -2474,11 +2706,24 @@
         function initOralExam() {
             const element = document.getElementById(`preview-form-${currentTab}`);
             const formContent = element.innerText;
-            const formName = document.querySelector(`.tab-btn.active`).innerText;
+            const formName = document.querySelector(`.tab-btn.active`).innerText.trim();
 
             document.getElementById('exam-controls').classList.add('hidden');
-            document.getElementById('exam-input-area').classList.remove('hidden');
+            document.getElementById('exam-finish-area')?.classList.add('hidden');
+            const inputArea = document.getElementById('exam-input-area');
+            inputArea.classList.remove('hidden');
             document.getElementById('exam-progress').classList.remove('hidden');
+
+            const inputEl = document.getElementById('exam-user-input');
+            const sendBtn = document.getElementById('btn-send-reply');
+            if (inputEl) { inputEl.disabled = false; inputEl.value = ''; }
+            if (sendBtn) sendBtn.disabled = false;
+
+            // 清空舊對話並建立全新口試紀錄
+            const chatHistoryEl = document.getElementById('chat-history');
+            if (chatHistoryEl) {
+                chatHistoryEl.innerHTML = `<div class="chat-msg bot"><p>你好，我是 TBSA 檢定口試委員。現在針對您的「<strong>${escapeHtml(formName)}</strong>」進行 3 個階段的實戰提問。</p></div>`;
+            }
             
             // Initialize Context
             window.examContext = {
@@ -2559,8 +2804,9 @@
                         input.disabled = false; btn.disabled = false; // Unlock
                         input.focus();
                     } else {
-                        // End of exam
-                        document.getElementById('exam-input-area').innerHTML = '<div class="text-center text-gray-500 w-full py-2">口試結束，請根據建議修改表單。</div>';
+                        // End of exam: keep input area structure intact so user can restart anytime
+                        document.getElementById('exam-input-area').classList.add('hidden');
+                        document.getElementById('exam-finish-area')?.classList.remove('hidden');
                     }
                 } else {
                     input.disabled = false; btn.disabled = false;
