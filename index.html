@@ -378,8 +378,8 @@
                         <button onclick="openCloudPlansModal()" class="flex-1 md:flex-initial bg-sky-600 text-white px-4 py-2 rounded font-bold hover:bg-sky-700 transition shadow-sm text-sm flex items-center justify-center whitespace-nowrap">
                             <i class="fa-solid fa-clock-rotate-left mr-1.5"></i>歷史企劃查詢 (<span id="cloud-plan-count-badge">0</span>)
                         </button>
-                        <button onclick="loadDemoSamplePlan()" class="bg-amber-100 text-amber-800 border border-amber-300 px-3 py-2 rounded font-bold hover:bg-amber-200 transition shadow-sm text-xs flex items-center justify-center whitespace-nowrap" title="載入範例企劃案快速體驗">
-                            <i class="fa-solid fa-lightbulb mr-1"></i>載入範例
+                        <button onclick="openModal('modal-demo-samples')" class="bg-amber-100 text-amber-800 border border-amber-300 px-3 py-2 rounded font-bold hover:bg-amber-200 transition shadow-sm text-xs flex items-center justify-center whitespace-nowrap" title="選擇五大產業範例企劃案快速體驗">
+                            <i class="fa-solid fa-lightbulb mr-1.5"></i>載入範例 (5大產業)
                         </button>
                         <button onclick="startNewPlanBlank()" class="bg-slate-200 text-slate-700 px-3 py-2 rounded font-bold hover:bg-slate-300 transition shadow-sm text-sm flex items-center justify-center whitespace-nowrap" title="清空目前表單並開新企劃">
                             <i class="fa-solid fa-file-circle-plus"></i>
@@ -714,27 +714,88 @@
     </section>
 
     <!-- Theory Tools Section -->
-    <section id="theory-tools" class="py-12 bg-white border-t border-gray-200">
+    <section id="theory-tools" class="py-14 bg-white border-t border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl font-bold text-center mb-8 text-primary">SOSTAC® 企劃理論工具箱</h2>
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="inline-block text-xs font-extrabold tracking-widest uppercase bg-amber-100 text-amber-800 px-3 py-1 rounded-full mb-2">PR Smith Strategic Framework</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-primary">SOSTAC® 國際商務企劃理論工具箱</h2>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    SOSTAC® 為全球公認最嚴謹的商務企劃邏輯架構，完美對應 TBSA 進階檢定五大表單：從<strong>現況掃描 (S)</strong>、<strong>目標設定 (O)</strong>、<strong>市場策略 (S)</strong>、<strong>行銷戰術 (T)</strong>、<strong>行動排程 (A)</strong> 到<strong>績效控管 (C)</strong>，點擊下方六大模組即可查閱完整理論與檢定高分心法，並可由 AI 產出實戰案例講義匯出成 Word 檔。
+                </p>
+            </div>
+
+            <!-- SOSTAC Logical Flow Banner -->
+            <div class="bg-slate-900 text-white rounded-xl p-4 mb-8 shadow-md">
+                <div class="grid grid-cols-2 md:grid-cols-6 gap-3 text-xs">
+                    <div class="bg-slate-800/90 p-3 rounded-lg border border-slate-700">
+                        <div class="text-amber-400 font-black text-base">S — Situation</div>
+                        <div class="font-bold mt-0.5">現況分析 (我們在哪？)</div>
+                        <div class="text-slate-400 text-[11px] mt-1">對應 Step 1 &amp; 2：外在 PESTEL/五力、內在 RBV 與 SWOT</div>
+                    </div>
+                    <div class="bg-slate-800/90 p-3 rounded-lg border border-slate-700">
+                        <div class="text-amber-400 font-black text-base">O — Objectives</div>
+                        <div class="font-bold mt-0.5">目標設定 (要去哪裡？)</div>
+                        <div class="text-slate-400 text-[11px] mt-1">對應 Step 2：TOWS 交叉對策、策略目標與 SMART 成果指標</div>
+                    </div>
+                    <div class="bg-slate-800/90 p-3 rounded-lg border border-slate-700">
+                        <div class="text-amber-400 font-black text-base">S — Strategy</div>
+                        <div class="font-bold mt-0.5">策略定位 (如何致勝？)</div>
+                        <div class="text-slate-400 text-[11px] mt-1">對應 Step 3：STP 區隔選擇、JTBD 顧客任務與價值定位矩陣</div>
+                    </div>
+                    <div class="bg-slate-800/90 p-3 rounded-lg border border-slate-700">
+                        <div class="text-amber-400 font-black text-base">T — Tactics</div>
+                        <div class="font-bold mt-0.5">戰術組合 (用何武器？)</div>
+                        <div class="text-slate-400 text-[11px] mt-1">對應 Step 4：7P 服務行銷組合與 AIDAS 溝通漏斗活動</div>
+                    </div>
+                    <div class="bg-slate-800/90 p-3 rounded-lg border border-slate-700">
+                        <div class="text-amber-400 font-black text-base">A — Action</div>
+                        <div class="font-bold mt-0.5">行動計畫 (誰做與何時？)</div>
+                        <div class="text-slate-400 text-[11px] mt-1">對應 Step 5：WBS 工作分解、甘特圖時程、RACI 團隊與預算</div>
+                    </div>
+                    <div class="bg-slate-800/90 p-3 rounded-lg border border-slate-700">
+                        <div class="text-amber-400 font-black text-base">C — Control</div>
+                        <div class="font-bold mt-0.5">績效控管 (如何追蹤？)</div>
+                        <div class="text-slate-400 text-[11px] mt-1">對應 Step 5：BSC 平衡計分卡、ROI/ROAS 與風險應變計畫</div>
+                    </div>
+                </div>
+            </div>
+
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-2 h-24 hover:-translate-y-1" onclick="openModal('modal-external')">
-                    <i class="fa-solid fa-earth-americas text-2xl text-secondary"></i><span>外部環境</span>
+                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-1.5 h-28 hover:-translate-y-1 text-center" onclick="openModal('modal-external')">
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-100 text-amber-800">S 外部現況</span>
+                    <i class="fa-solid fa-earth-americas text-2xl text-secondary"></i>
+                    <span class="font-bold">外部環境掃描</span>
+                    <span class="text-[10px] text-slate-400">PESTEL / 五力 / 3C</span>
                 </div>
-                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-2 h-24 hover:-translate-y-1" onclick="openModal('modal-internal')">
-                    <i class="fa-solid fa-building text-2xl text-secondary"></i><span>內部資源</span>
+                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-1.5 h-28 hover:-translate-y-1 text-center" onclick="openModal('modal-internal')">
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-100 text-amber-800">S &amp; O 資源與目標</span>
+                    <i class="fa-solid fa-building text-2xl text-secondary"></i>
+                    <span class="font-bold">內部資源與目標</span>
+                    <span class="text-[10px] text-slate-400">RBV / VRIO / SMART</span>
                 </div>
-                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-2 h-24 hover:-translate-y-1" onclick="openModal('modal-stp')">
-                    <i class="fa-solid fa-layer-group text-2xl text-secondary"></i><span>STP 定位</span>
+                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-1.5 h-28 hover:-translate-y-1 text-center" onclick="openModal('modal-stp')">
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-100 text-amber-800">S 核心策略</span>
+                    <i class="fa-solid fa-layer-group text-2xl text-secondary"></i>
+                    <span class="font-bold">STP 市場策略</span>
+                    <span class="text-[10px] text-slate-400">區隔 / JTBD / 定位聲明</span>
                 </div>
-                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-2 h-24 hover:-translate-y-1" onclick="openModal('modal-7p')">
-                    <i class="fa-solid fa-cubes-stacked text-2xl text-secondary"></i><span>7P 戰術</span>
+                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-1.5 h-28 hover:-translate-y-1 text-center" onclick="openModal('modal-7p')">
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-100 text-amber-800">T 行銷戰術</span>
+                    <i class="fa-solid fa-cubes-stacked text-2xl text-secondary"></i>
+                    <span class="font-bold">7P 戰術與 AIDAS</span>
+                    <span class="text-[10px] text-slate-400">4P+3P / 4C / 溝通漏斗</span>
                 </div>
-                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-2 h-24 hover:-translate-y-1" onclick="openModal('modal-action-pro')">
-                    <i class="fa-solid fa-list-check text-2xl text-secondary"></i><span>甘特圖</span>
+                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-1.5 h-28 hover:-translate-y-1 text-center" onclick="openModal('modal-action-pro')">
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-100 text-amber-800">A 行動執行</span>
+                    <i class="fa-solid fa-list-check text-2xl text-secondary"></i>
+                    <span class="font-bold">行動計畫與甘特圖</span>
+                    <span class="text-[10px] text-slate-400">WBS / RACI / 預算配置</span>
                 </div>
-                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-2 h-24 hover:-translate-y-1" onclick="openModal('modal-control-pro')">
-                    <i class="fa-solid fa-chart-pie text-2xl text-secondary"></i><span>KPI 績效</span>
+                <div class="cursor-pointer tool-btn text-xs flex flex-col items-center justify-center gap-1.5 h-28 hover:-translate-y-1 text-center" onclick="openModal('modal-control-pro')">
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-100 text-amber-800">C 績效控管</span>
+                    <i class="fa-solid fa-chart-pie text-2xl text-secondary"></i>
+                    <span class="font-bold">KPI 績效與風險</span>
+                    <span class="text-[10px] text-slate-400">BSC / 漏斗指標 / PDCA</span>
                 </div>
             </div>
         </div>
@@ -804,20 +865,54 @@
     <div id="modal-external" class="modal fixed inset-0 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="modal-content bg-white w-full max-w-4xl rounded-xl shadow-2xl relative">
             <button onclick="closeModal('modal-external')" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 text-2xl transition z-50"><i class="fa-solid fa-xmark"></i></button>
-            <div class="modal-body">
-                <h2 class="text-2xl font-bold text-primary mb-4">外部環境掃描 (External Analysis)</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
-                    <div>
-                        <h3 class="font-bold text-lg mb-2 border-b-2 border-primary pb-2 text-primary">1. PESTLE 宏觀環境</h3>
-                        <ul class="space-y-3 text-sm text-gray-700"><li><strong>Political:</strong> 政治穩定度、稅收。</li><li><strong>Economic:</strong> GDP、通膨。</li><li><strong>Social:</strong> 人口、生活型態。</li><li><strong>Technological:</strong> AI、自動化。</li><li><strong>Legal:</strong> 法規。</li><li><strong>Environmental:</strong> ESG。</li></ul>
+            <div class="modal-body" id="theory-body-ext">
+                <div class="mb-5">
+                    <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">SOSTAC® — Situation Analysis (外部環境現況掃描)</span>
+                    <h2 class="text-2xl font-bold text-primary mt-2">外部環境掃描：PESTEL 宏觀趨勢與 Porter 五力分析</h2>
+                    <p class="text-sm text-slate-600 mt-1">企劃的起點在於「看懂局勢」。外部環境為企業無法直接控制、卻會深刻左右市場需求與成本結構的關鍵力量，分析結果必須收斂為 SWOT 中的<strong>機會 (Opportunity)</strong> 與<strong>威脅 (Threat)</strong>。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-base mb-3 border-b-2 border-primary pb-2 text-primary flex items-center"><i class="fa-solid fa-globe mr-2 text-secondary"></i>1. PESTEL 宏觀大環境六大構面</h3>
+                        <ul class="space-y-2.5 text-xs text-gray-700 leading-relaxed">
+                            <li><strong class="text-primary">P 政治與政策 (Political)：</strong>政府產業補助（如數位轉型、低碳旅遊補助）、稅制改革、兩岸與國際貿易關稅政策。</li>
+                            <li><strong class="text-primary">E 經濟與消費 (Economic)：</strong>通膨率與利率走勢、實質可支配所得、缺工導致的人事成本上升、M型化消費趨勢（平價替代 vs 精緻體驗）。</li>
+                            <li><strong class="text-primary">S 社會與人口 (Social)：</strong>少子高齡化、單身與小家庭比例攀升、「寵物家人化」、健康意識抬頭、Z世代重視真實感與情緒價值。</li>
+                            <li><strong class="text-primary">T 科技與數位 (Technological)：</strong>生成式 AI 客服與配餐、OMO 數據中台、RFID 自助結帳、短影音演算法與行動支付普及。</li>
+                            <li><strong class="text-primary">E 環境與永續 (Environmental)：</strong>ESG 減碳要求、淨零碳排指標、限塑令與循環包裝規範、綠色採購優先權。</li>
+                            <li><strong class="text-primary">L 法律與合規 (Legal)：</strong>個資法與第三方 Cookie 退場、食安法規 (HACCP)、勞基法工時規範、廣告宣稱合規限制。</li>
+                        </ul>
                     </div>
-                    <div>
-                        <h3 class="font-bold text-lg mb-2 border-b-2 border-primary pb-2 text-primary">2. Porter's 5 Forces 產業競爭</h3>
-                        <ul class="space-y-3 text-sm text-gray-700"><li>供應商議價力</li><li>購買者議價力</li><li>新進入者威脅</li><li>替代品威脅</li><li>現有競爭者</li></ul>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-base mb-3 border-b-2 border-primary pb-2 text-primary flex items-center"><i class="fa-solid fa-sitemap mr-2 text-secondary"></i>2. Porter's 5 Forces 產業五力競爭結構</h3>
+                        <ul class="space-y-2.5 text-xs text-gray-700 leading-relaxed">
+                            <li><strong class="text-primary">① 現有競爭者敵對程度：</strong>市場成長趨緩、產品同質性高或陷入價格戰時競爭最激烈，需找出差異化藍海缺口。</li>
+                            <li><strong class="text-primary">② 潛在進入者威脅：</strong>評估產業進入門檻（資本額、專利技術、規模經濟、通路綁定度），門檻越低越需建立品牌護城河。</li>
+                            <li><strong class="text-primary">③ 替代品威脅：</strong>滿足顧客相同「底層任務」的跨界方案（例如：高鐵替代國內航線、超商鮮食替代傳統便當店）。</li>
+                            <li><strong class="text-primary">④ 供應商議價能力：</strong>關鍵原物料、獨家技術或外送平台抽成是否掌握在少數廠商手中？是否具備直供鏈分散風險？</li>
+                            <li><strong class="text-primary">⑤ 購買者議價能力：</strong>顧客轉換成本高低、資訊透明度與團購集體議價力；透過會員訂閱制與高轉換成本可降低流失。</li>
+                        </ul>
+                        <div class="mt-3 p-2.5 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-900">
+                            <strong>💡 3C 情報整合視角：</strong>除了環境與產業，Step 1 還必須交叉比對 <strong>Customer (顧客未被滿足的痛點)</strong>、<strong>Competitor (前兩大競品優劣勢)</strong> 與 <strong>Company (自身資源能耐)</strong>。
+                        </div>
                     </div>
                 </div>
-                <div class="border-t pt-4 bg-purple-50 p-4 rounded-lg">
-                    <button onclick="callGeminiExplain('PESTLE & 5 Forces', 'ai-content-ext')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded transition flex items-center mb-2"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+
+                <div class="bg-amber-50 border-l-4 border-secondary p-4 rounded-r-xl mb-6 text-xs space-y-1.5">
+                    <h4 class="font-extrabold text-amber-900 text-sm"><i class="fa-solid fa-award mr-1.5"></i>TBSA 檢定評審高分心法（避免常見失分！）</h4>
+                    <p class="text-amber-950"><strong>❌ 常見低分寫法：</strong>只列出新聞常識（例：「台灣邁入超高齡社會」、「AI 很熱門」），卻跟自己的產品毫無關聯。</p>
+                    <p class="text-amber-950"><strong>✅ 總監級高分寫法：</strong>採用<strong>「外部趨勢數據 ＋ 因此對本產業/目標客群造成的具體影響（機會或威脅）」</strong>二段式論述。例如：「台灣 65 歲以上人口突破 20%（現象），帶動居家熟齡照護與無障礙旅遊需求年增 15%，成為本案切入銀髮慢旅套票的市場機會（策略意涵）。」</p>
+                </div>
+
+                <div class="border-t pt-4 bg-purple-50 p-4 rounded-xl border border-purple-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="callGeminiExplain('外部環境掃描 (PESTEL 宏觀環境與 Porter 五力競爭分析)', 'ai-content-ext', 'btn-word-ext')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+                            <button id="btn-word-ext" onclick="exportTheoryExplainWord('SOSTAC_S_外部環境掃描_PESTEL與五力分析', 'theory-body-ext', 'ai-content-ext')" disabled class="opacity-50 cursor-not-allowed text-white bg-blue-600 font-bold hover:bg-blue-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm" title="請先生成深度解析與案例後即可下載 Word"><i class="fa-solid fa-file-word mr-2"></i>儲存成 WORD 檔下載</button>
+                        </div>
+                        <span class="text-[11px] text-purple-700 font-medium">*生成完成後即可一鍵匯出完整理論＋AI 實戰案例 Word 講義</span>
+                    </div>
                     <div id="ai-content-ext" class="ai-content-box mt-3 markdown-body"></div>
                 </div>
             </div>
@@ -825,16 +920,71 @@
     </div>
 
     <div id="modal-internal" class="modal fixed inset-0 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="modal-content bg-white w-full max-w-3xl rounded-xl relative">
-            <button onclick="closeModal('modal-internal')" class="absolute top-4 right-4 text-2xl z-50"><i class="fa-solid fa-xmark"></i></button>
-            <div class="modal-body">
-                <h2 class="text-2xl font-bold text-primary mb-4">內部資源盤點 (RBV)</h2>
-                <div class="grid grid-cols-2 gap-6 mb-6">
-                    <div class="bg-blue-50 p-4 rounded border border-blue-100"><h3 class="font-bold text-blue-900 mb-2">有形資源 (Tangible)</h3><p class="text-sm">財務、實體資產、人力。</p></div>
-                    <div class="bg-blue-50 p-4 rounded border border-blue-100"><h3 class="font-bold text-blue-900 mb-2">無形資源 (Intangible)</h3><p class="text-sm">品牌、技術專利、文化。</p></div>
+        <div class="modal-content bg-white w-full max-w-4xl rounded-xl relative">
+            <button onclick="closeModal('modal-internal')" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 text-2xl transition z-50"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="theory-body-internal">
+                <div class="mb-5">
+                    <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">SOSTAC® — Situation &amp; Objectives (內部資源盤點與目標設定)</span>
+                    <h2 class="text-2xl font-bold text-primary mt-2">內部資源基礎觀點 (RBV)、VRIO 檢核與 TOWS / SMART 目標</h2>
+                    <p class="text-sm text-slate-600 mt-1">盤點企業內部可控的資源與核心能耐，確立 SWOT 中的<strong>優勢 (Strength)</strong> 與<strong>劣勢 (Weakness)</strong>，並透過 TOWS 交叉矩陣導出具體可衡量的策略目標。</p>
                 </div>
-                <div class="border-t pt-4 bg-purple-50 p-4 rounded-lg">
-                    <button onclick="callGeminiExplain('RBV 資源基礎觀點', 'ai-content-internal')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded transition flex items-center mb-2"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                        <h3 class="font-bold text-blue-900 mb-2 text-sm"><i class="fa-solid fa-coins mr-1.5"></i>1. 有形資源 (Tangible)</h3>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                            <li><strong>財務資源：</strong>行銷預算規模、現金流、融資能力。</li>
+                            <li><strong>實體資產：</strong>黃金店面位置、中央廚房產能、自動化設備、車隊庫存。</li>
+                            <li><strong>人力規模：</strong>專業證照團隊人數、門市服務人力。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-200">
+                        <h3 class="font-bold text-indigo-900 mb-2 text-sm"><i class="fa-solid fa-gem mr-1.5"></i>2. 無形資源 (Intangible)</h3>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                            <li><strong>品牌資產：</strong>知名度、顧客信任感、五星好評口碑。</li>
+                            <li><strong>智慧財產：</strong>獨家配方、技術專利、數位系統演算法。</li>
+                            <li><strong>關係與數據：</strong>既有 CRM 會員名單、供應鏈契作關係、異業結盟夥伴。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+                        <h3 class="font-bold text-emerald-900 mb-2 text-sm"><i class="fa-solid fa-shield-halved mr-1.5"></i>3. VRIO 核心競爭力檢核</h3>
+                        <ul class="text-xs text-slate-700 space-y-1.5">
+                            <li><strong>V (Value 價值性)：</strong>能否幫顧客創造價值或降低成本？</li>
+                            <li><strong>R (Rarity 稀缺性)：</strong>競爭對手是否很少擁有？</li>
+                            <li><strong>I (Inimitability 難模仿)：</strong>對手短期內是否難以複製？</li>
+                            <li><strong>O (Organization 組織化)：</strong>公司制度流程能否有效發揮此資源？</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-2">
+                        <h4 class="font-bold text-sm text-primary border-b pb-1.5"><i class="fa-solid fa-table-cells-large mr-1.5 text-secondary"></i>TOWS 交叉策略矩陣 (Step 2 對策辦法核心)</h4>
+                        <p>• <strong>SO 乘勢策略 (Maxi-Maxi)：</strong>發揮核心優勢 (S) 搶佔市場新機會 (O)，通常為企劃案的主攻成長引擎。</p>
+                        <p>• <strong>WO 轉型策略 (Mini-Maxi)：</strong>藉由外部機會或異業合作 (O)，補強自身資源短板或知名度劣勢 (W)。</p>
+                        <p>• <strong>ST 防禦策略 (Maxi-Mini)：</strong>運用自身獨特優勢與專利護城河 (S)，抵禦競品殺價或環境威脅 (T)。</p>
+                        <p>• <strong>WT 撤退/避險策略 (Mini-Mini)：</strong>針對既無優勢又面臨高度威脅的領域，收斂戰線、外包或轉移陣地。</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-2">
+                        <h4 class="font-bold text-sm text-primary border-b pb-1.5"><i class="fa-solid fa-bullseye mr-1.5 text-secondary"></i>Objectives：SMART 原則與雙層目標設定</h4>
+                        <p>• <strong>策略目標 (質化方向)：</strong>界定本案要達成的市場地位或結構性突破（例：建立北部上班族機能訂閱餐盒第一品牌心佔率）。</p>
+                        <p>• <strong>成果目標 (量化 SMART)：</strong>必須具備 <strong>S</strong>pecific (明確)、<strong>M</strong>easurable (可量化數字)、<strong>A</strong>chievable (具可行性)、<strong>R</strong>elevant (與總目標攸關)、<strong>T</strong>ime-bound (明確期限)。例：「於 2026 Q4 前達成月營收 450 萬元、LINE 綁定會員 30,000 人、次月續訂率達 60%」。</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-secondary p-4 rounded-r-xl mb-6 text-xs space-y-1.5">
+                    <h4 class="font-extrabold text-amber-900 text-sm"><i class="fa-solid fa-award mr-1.5"></i>TBSA 檢定評審高分心法</h4>
+                    <p class="text-amber-950">撰寫 Step 2 時，<strong>SWOT 嚴禁把「未來想做的策略」寫進 S 或 O 裡！</strong>S/W 必須是「現有內部客觀事實」，O/T 必須是「外部市場客觀事實」；兩者交叉推導後，才會在右欄「SO/WO/ST/WT 對策辦法」寫出具體的行動策略，並精準對齊下方的「關鍵障礙」與「成果目標」。</p>
+                </div>
+
+                <div class="border-t pt-4 bg-purple-50 p-4 rounded-xl border border-purple-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="callGeminiExplain('RBV 資源基礎觀點、VRIO 核心能耐與 TOWS/SMART 策略目標設定', 'ai-content-internal', 'btn-word-internal')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+                            <button id="btn-word-internal" onclick="exportTheoryExplainWord('SOSTAC_SO_內部資源RBV與SMART目標設定', 'theory-body-internal', 'ai-content-internal')" disabled class="opacity-50 cursor-not-allowed text-white bg-blue-600 font-bold hover:bg-blue-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm" title="請先生成深度解析與案例後即可下載 Word"><i class="fa-solid fa-file-word mr-2"></i>儲存成 WORD 檔下載</button>
+                        </div>
+                        <span class="text-[11px] text-purple-700 font-medium">*生成完成後即可一鍵匯出完整理論＋AI 實戰案例 Word 講義</span>
+                    </div>
                     <div id="ai-content-internal" class="ai-content-box mt-3 markdown-body"></div>
                 </div>
             </div>
@@ -843,16 +993,81 @@
 
     <div id="modal-stp" class="modal fixed inset-0 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="modal-content bg-white w-full max-w-4xl rounded-xl shadow-2xl relative">
-            <button onclick="closeModal('modal-stp')" class="absolute top-4 right-4 text-2xl z-50"><i class="fa-solid fa-xmark"></i></button>
-            <div class="modal-body">
-                <h2 class="text-2xl font-bold text-primary mb-6">STP 市場定位策略</h2>
-                <div class="space-y-4">
-                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100"><h3 class="font-bold text-blue-800">S (Segmentation)</h3><p class="text-sm">地理、人口、心理、行為。</p></div>
-                    <div class="bg-white p-4 rounded-xl border border-gray-200"><h3 class="font-bold text-blue-600">T (Targeting)</h3><p class="text-sm">選擇目標市場。</p></div>
-                    <div class="bg-gray-900 p-4 rounded-xl text-white"><h3 class="font-bold text-white">P (Positioning)</h3><p class="text-sm">痛點 vs 利益 矩陣定位。</p></div>
+            <button onclick="closeModal('modal-stp')" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 text-2xl transition z-50"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="theory-body-stp">
+                <div class="mb-5">
+                    <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">SOSTAC® — Strategy (STP 市場區隔、目標選擇與價值定位)</span>
+                    <h2 class="text-2xl font-bold text-primary mt-2">STP 市場定位策略 × JTBD 顧客任務理論</h2>
+                    <p class="text-sm text-slate-600 mt-1">資源有限時，「不選擇誰」比「選擇誰」更重要。Strategy 決定我們要在哪一個戰場、聚焦哪一群人，以及在顧客腦海中佔據什麼無可取代的獨特價值。</p>
                 </div>
-                <div class="border-t pt-4 bg-purple-50 p-4 rounded-lg mt-6">
-                    <button onclick="callGeminiExplain('STP 行銷策略', 'ai-content-stp')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded transition flex items-center mb-2"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+
+                <div class="space-y-4 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                        <h3 class="font-bold text-blue-900 text-base mb-2"><i class="fa-solid fa-chart-pie mr-2"></i>1. S — Segmentation 市場區隔與 JTBD 顧客任務</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700 leading-relaxed">
+                            <div>
+                                <strong class="text-blue-800 block mb-1">四大市場區隔變數：</strong>
+                                <ul class="list-disc pl-4 space-y-1">
+                                    <li><strong>地理變數：</strong>商圈半徑、都會/郊區、氣候與通勤動線。</li>
+                                    <li><strong>人口統計：</strong>年齡世代、所得階層、家庭生命週期、職業。</li>
+                                    <li><strong>心理變數：</strong>生活型態 (AIO)、價值觀（如環保永續、效率至上）。</li>
+                                    <li><strong>行為變數：</strong>使用頻率（重度/輕度）、購買時機、追求利益點。</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong class="text-blue-800 block mb-1">JTBD (Jobs-to-be-Done 顧客待辦任務)：</strong>
+                                <p class="mb-1">顧客買的不是鑽孔機，而是牆上的那個洞！TBSA Step 3 特別強調剖析不同區隔客群想完成的任務：</p>
+                                <ul class="list-disc pl-4 space-y-1">
+                                    <li><strong>功能性任務：</strong>解決具體效率、健康或省時問題。</li>
+                                    <li><strong>情感性任務：</strong>消除焦慮感、獲得療癒安心或自信。</li>
+                                    <li><strong>社會性任務：</strong>展現品味認同、符合企業 ESG 形象。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-primary text-base mb-2"><i class="fa-solid fa-bullseye mr-2 text-secondary"></i>2. T — Targeting 目標市場選擇評估三準則</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed mb-2">從區隔 A、B、C 中挑選主力目標市場 (Primary Target) 時，必須清楚交代獲選理由：</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200"><strong>① 市場規模與成長潛力：</strong>客群基數夠大、客單價或復購頻率高，足以支撐 Step 2 營收目標。</div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200"><strong>② 競爭強度與缺口：</strong>現有競品尚未妥善滿足該族群的核心痛點（藍海切入點）。</div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200"><strong>③ 企業資源適配度：</strong>本公司的內部優勢 (Strengths) 剛好能精準服務此客群。</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 p-5 rounded-xl text-white">
+                        <h3 class="font-bold text-amber-400 text-base mb-2"><i class="fa-solid fa-crosshairs mr-2"></i>3. P — Positioning 價值主張矩陣與定位聲明黃金公式</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mb-3">
+                            <div class="bg-slate-800 p-3 rounded-lg border border-red-400/30">
+                                <strong class="text-red-300">💊 解決痛苦 (Pain Relievers - 止痛藥)：</strong><br>
+                                消除顧客在現有方案中遇到的時間浪費、高昂風險、操作繁瑣或心理不安（例：免除貓咪外宿緊迫拒食風險）。
+                            </div>
+                            <div class="bg-slate-800 p-3 rounded-lg border border-emerald-400/30">
+                                <strong class="text-emerald-300">✨ 創造利益 (Gain Creators - 維他命)：</strong><br>
+                                帶來超越期待的額外驚喜、身分認同、數據賦能或身心愉悅感（例：每日收到保母第一視角療癒影片與健康日誌）。
+                            </div>
+                        </div>
+                        <div class="bg-amber-500/15 border border-amber-400/40 p-3 rounded-lg text-xs leading-relaxed">
+                            <strong class="text-amber-300">📌 TBSA 標準定位聲明 (Positioning Statement) 必填公式：</strong><br>
+                            「針對 <strong>[目標市場客群與情境]</strong>，<strong>[本品牌/產品名稱]</strong> 是能夠提供 <strong>[核心解決痛苦 / 獨特創造利益]</strong> 的 <strong>[產品/服務品類]</strong>；有別於 <strong>[主要競爭對手]</strong>，我們具備 <strong>[關鍵信任狀 / 獨家差異化優勢 RTB]</strong>。」
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-secondary p-4 rounded-r-xl mb-6 text-xs">
+                    <h4 class="font-extrabold text-amber-900 text-sm mb-1"><i class="fa-solid fa-award mr-1.5"></i>TBSA 檢定評審高分心法</h4>
+                    <p class="text-amber-950">Step 3 的區隔 A、B、C 必須使用<strong>同一套區隔邏輯</strong>拆解出截然不同的三群人（切忌 A 寫女性、B 寫上班族、C 寫台北人造成嚴重重疊！），且最終選定的「目標市場」必須一路貫穿至 Step 4 的 7P 定價與通路設計。</p>
+                </div>
+
+                <div class="border-t pt-4 bg-purple-50 p-4 rounded-xl border border-purple-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="callGeminiExplain('STP 市場區隔定位策略、JTBD 顧客任務與價值主張矩陣', 'ai-content-stp', 'btn-word-stp')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+                            <button id="btn-word-stp" onclick="exportTheoryExplainWord('SOSTAC_S_STP市場定位與JTBD策略', 'theory-body-stp', 'ai-content-stp')" disabled class="opacity-50 cursor-not-allowed text-white bg-blue-600 font-bold hover:bg-blue-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm" title="請先生成深度解析與案例後即可下載 Word"><i class="fa-solid fa-file-word mr-2"></i>儲存成 WORD 檔下載</button>
+                        </div>
+                        <span class="text-[11px] text-purple-700 font-medium">*生成完成後即可一鍵匯出完整理論＋AI 實戰案例 Word 講義</span>
+                    </div>
                     <div id="ai-content-stp" class="ai-content-box mt-3 markdown-body"></div>
                 </div>
             </div>
@@ -861,15 +1076,73 @@
 
     <div id="modal-7p" class="modal fixed inset-0 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="modal-content bg-white w-full max-w-4xl rounded-xl relative">
-            <button onclick="closeModal('modal-7p')" class="absolute top-4 right-4 text-2xl z-50"><i class="fa-solid fa-xmark"></i></button>
-            <div class="modal-body">
-                <h2 class="text-2xl font-bold text-primary mb-6">7P 行銷組合</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div><h3 class="font-bold border-b pb-2 text-gray-700">4P (Product)</h3><ul class="text-sm list-disc pl-4"><li>Product</li><li>Price</li><li>Place</li><li>Promotion</li></ul></div>
-                    <div><h3 class="font-bold border-b pb-2 text-secondary">3P (Service)</h3><ul class="text-sm list-disc pl-4"><li>People</li><li>Process</li><li>Physical Evidence</li></ul></div>
+            <button onclick="closeModal('modal-7p')" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 text-2xl transition z-50"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="theory-body-7p">
+                <div class="mb-5">
+                    <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">SOSTAC® — Tactics (7P 行銷組合戰術與 AIDAS 溝通活動)</span>
+                    <h2 class="text-2xl font-bold text-primary mt-2">7P 服務行銷戰術組合 × 4C 顧客視角 × AIDAS 心理漏斗</h2>
+                    <p class="text-sm text-slate-600 mt-1">如果 STP 策略是「大腦」，7P 與 AIDAS 就是落地的「雙手」。戰術設計必須 100% 呼應 Step 3 的市場定位（例如高質感定位絕不能搭配廉價促銷通路）。</p>
                 </div>
-                <div class="border-t pt-4 bg-purple-50 p-4 rounded-lg">
-                    <button onclick="callGeminiExplain('7P 服務行銷組合', 'ai-content-7p')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded transition flex items-center mb-2"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold border-b-2 border-slate-700 pb-2 mb-3 text-primary text-base"><i class="fa-solid fa-box-open mr-2 text-slate-700"></i>核心商品行銷 4P (對應顧客 4C)</h3>
+                        <ul class="text-xs space-y-2.5 text-slate-700 leading-relaxed">
+                            <li><strong>Product 產品 (Customer Solution 解決方案)：</strong>包含核心利益、實體規格包裝、產品線廣度（入門款/旗艦款）與延伸售後保固。</li>
+                            <li><strong>Price 價格 (Customer Cost 顧客總成本)：</strong>定價策略（價值定價、滲透定價、吸脂定價、訂閱制分級價格、早鳥與團購價格帶設計）。</li>
+                            <li><strong>Place 通路 (Convenience 便利性)：</strong>OMO 虛實融合佈局（官網 D2C、LINE Mini App、門市體驗店、經銷商或異業駐點智取櫃）。</li>
+                            <li><strong>Promotion 推廣 (Communication 雙向溝通)：</strong>整合行銷傳播 IMC（KOL 口碑、SEO/內容行銷、精準數位廣告、公關體驗會、促銷誘因）。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200">
+                        <h3 class="font-bold border-b-2 border-secondary pb-2 mb-3 text-secondary text-base"><i class="fa-solid fa-concierge-bell mr-2"></i>服務體驗擴充 3P (建立高毛利護城河)</h3>
+                        <ul class="text-xs space-y-2.5 text-slate-700 leading-relaxed">
+                            <li><strong>People 人員 (服務接觸點靈魂)：</strong>第一線顧問/店長/客服的專業認證、標準話術培訓、服務熱忱激勵制度與 AI 數位助教協作。</li>
+                            <li><strong>Process 服務流程 (顧客旅程體驗)：</strong>從預約、報到、體驗交付到客訴處理的標準作業程序 (SOP)，消除等待摩擦並創造「峰值體驗 (Peak-End Rule)」。</li>
+                            <li><strong>Physical Evidence 有形展示 (化無形為有形)：</strong>讓顧客在購買前就產生信任的視覺與五感證據——如門市空間香氛美學、APP 介面質感、檢驗認證標章、客戶見證報告與專屬包裝禮盒。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white p-4 rounded-xl mb-6">
+                    <h3 class="font-bold text-amber-400 text-sm mb-3"><i class="fa-solid fa-filter-circle-dollar mr-1.5"></i>AIDAS 消費者心理溝通漏斗 (Step 4 行銷溝通活動設計核心)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs">
+                        <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                            <div class="font-black text-amber-300">1. Attention 注意</div>
+                            <p class="text-slate-300 mt-1 text-[11px]">破圈曝光（短影音話題挑戰、公關快閃、聯名視覺），KPI：觸及人數 / 曝光量。</p>
+                        </div>
+                        <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                            <div class="font-black text-amber-300">2. Interest 興趣</div>
+                            <p class="text-slate-300 mt-1 text-[11px]">深化互動（互動心理測驗、知識懶人包、AI 線上試算），KPI：點擊率 CTR / 停留時間。</p>
+                        </div>
+                        <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                            <div class="font-black text-amber-300">3. Desire 慾望</div>
+                            <p class="text-slate-300 mt-1 text-[11px]">建立信任與渴望（KOC 實測開箱、免費試用體驗會、專家背書），KPI：加入購物車 / 名單留存數。</p>
+                        </div>
+                        <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                            <div class="font-black text-amber-300">4. Action 行動</div>
+                            <p class="text-slate-300 mt-1 text-[11px]">臨門一腳促購（限時早鳥優惠、首月訂閱折抵、無痛退費保證），KPI：轉換率 CVR / 成交訂單數。</p>
+                        </div>
+                        <div class="bg-slate-800 p-2.5 rounded-lg border border-slate-700">
+                            <div class="font-black text-amber-300">5. Satisfaction 滿意</div>
+                            <p class="text-slate-300 mt-1 text-[11px]">留存與裂變（VIP 專屬回饋、MGM 舊客帶新客獎勵、滿意度關懷），KPI：復購率 / NPS 淨推薦值。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-secondary p-4 rounded-r-xl mb-6 text-xs">
+                    <h4 class="font-extrabold text-amber-900 text-sm mb-1"><i class="fa-solid fa-award mr-1.5"></i>TBSA 檢定評審高分心法</h4>
+                    <p class="text-amber-950">Step 4 的 AIDAS 五階段<strong>「預算加總」必須與題目限制條件及 Step 5 一頁企劃書的「所需經費」完全吻合！</strong>且每一階段的「目標」都應填寫可量化的階段轉換指標，展現高度財務與漏斗控管意識。</p>
+                </div>
+
+                <div class="border-t pt-4 bg-purple-50 p-4 rounded-xl border border-purple-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="callGeminiExplain('7P 服務行銷組合戰術與 AIDAS 行銷溝通漏斗設計', 'ai-content-7p', 'btn-word-7p')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+                            <button id="btn-word-7p" onclick="exportTheoryExplainWord('SOSTAC_T_7P服務行銷組合與AIDAS溝通漏斗', 'theory-body-7p', 'ai-content-7p')" disabled class="opacity-50 cursor-not-allowed text-white bg-blue-600 font-bold hover:bg-blue-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm" title="請先生成深度解析與案例後即可下載 Word"><i class="fa-solid fa-file-word mr-2"></i>儲存成 WORD 檔下載</button>
+                        </div>
+                        <span class="text-[11px] text-purple-700 font-medium">*生成完成後即可一鍵匯出完整理論＋AI 實戰案例 Word 講義</span>
+                    </div>
                     <div id="ai-content-7p" class="ai-content-box mt-3 markdown-body"></div>
                 </div>
             </div>
@@ -878,12 +1151,53 @@
 
     <div id="modal-action-pro" class="modal fixed inset-0 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="modal-content bg-white w-full max-w-4xl rounded-xl relative">
-            <button onclick="closeModal('modal-action-pro')" class="absolute top-4 right-4 text-2xl z-50"><i class="fa-solid fa-xmark"></i></button>
-            <div class="modal-body">
-                <h2 class="text-2xl font-bold mb-4 text-primary">行動計畫與專案管理</h2>
-                <div class="space-y-6"><div><h3 class="font-bold text-lg text-secondary mb-2">鐵三角 (Triple Constraint)</h3><p class="text-sm">範疇 (Scope)、時間 (Time)、成本 (Cost)。</p></div></div>
-                <div class="border-t pt-4 bg-purple-50 p-4 rounded-lg mt-6">
-                    <button onclick="callGeminiExplain('行銷專案管理與甘特圖', 'ai-content-action')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded transition flex items-center mb-2"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+            <button onclick="closeModal('modal-action-pro')" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 text-2xl transition z-50"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="theory-body-action">
+                <div class="mb-5">
+                    <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">SOSTAC® — Action (行動計畫、甘特圖與專案資源管理)</span>
+                    <h2 class="text-2xl font-bold text-primary mt-2">專案執行力：WBS 工作分解、甘特圖排程、RACI 權責與預算</h2>
+                    <p class="text-sm text-slate-600 mt-1">再好的策略若缺乏執行細節只是空談。Action 階段將戰術拆解為具體的工作包、時程里程碑、負責團隊與經費分配，直接對應 Step 5「一頁企劃書」的實施方式、執行團隊與所需經費。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-2.5">
+                        <h3 class="font-bold text-base text-primary border-b pb-2"><i class="fa-solid fa-diagram-project mr-2 text-secondary"></i>1. 專案鐵三角與 WBS 工作分解結構</h3>
+                        <p>• <strong>專案管理鐵三角 (Triple Constraint)：</strong>任何企劃皆受限於<strong>範疇 (Scope)</strong>、<strong>時間 (Time)</strong>、<strong>成本 (Cost)</strong> 三大約束，三者共同決定專案<strong>品質 (Quality)</strong>。</p>
+                        <p>• <strong>WBS (Work Breakdown Structure)：</strong>將大型行銷活動由上而下拆解為「階段任務 ➔ 工作包 ➔ 可交付成果 (Deliverables)」，確保不漏項、可估時、可估價。</p>
+                        <p>• <strong>三階段甘特圖 (Gantt Chart) 黃金排程法：</strong></p>
+                        <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                            <li><strong>Phase 1 籌備預熱期 (M1-M2)：</strong>系統/產品測試、種子 KOC 招募、主視覺素材製作、通路簽約。</li>
+                            <li><strong>Phase 2 上市爆發期 (M3-M4)：</strong>記者會/快閃體驗、全通路廣告投放、早鳥促購衝刺。</li>
+                            <li><strong>Phase 3 留存放大期 (M5-M6)：</strong>會員回購喚醒、MGM 口碑裂變、成效檢討與優化。</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-2.5">
+                        <h3 class="font-bold text-base text-primary border-b pb-2"><i class="fa-solid fa-users-gear mr-2 text-secondary"></i>2. RACI 團隊權責分工與預算編列準則</h3>
+                        <p>• <strong>RACI 跨部門權責矩陣（避免無人負責或多頭馬車）：</strong></p>
+                        <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                            <li><strong>R (Responsible 負責執行者)：</strong>實際動手完成該項任務的組別（如社群小編、活動公關組）。</li>
+                            <li><strong>A (Accountable 最終當責者)：</strong>對成敗負全責並擁有簽核權的主管（每項任務只能有 1 位 A，如專案總召）。</li>
+                            <li><strong>C (Consulted 事前諮詢者)：</strong>執行前需徵詢專業意見的對象（如法務、財務、營養師顧問）。</li>
+                            <li><strong>I (Informed 事後告知者)：</strong>需同步掌握進度的合作單位（如門市店長、客服部）。</li>
+                        </ul>
+                        <p class="pt-1">• <strong>預算配置結構建議：</strong>清楚列示各大項金額與佔比（例：數位媒體投放 40%、線下體驗活動 25%、系統與內容製作 20%、KOL 合作 10%、<strong>風險預備金 5%</strong>）。</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-secondary p-4 rounded-r-xl mb-6 text-xs">
+                    <h4 class="font-extrabold text-amber-900 text-sm mb-1"><i class="fa-solid fa-award mr-1.5"></i>TBSA 檢定評審高分心法</h4>
+                    <p class="text-amber-950">在 Step 5「一頁企劃書」中，評審最重視<strong>「一頁看懂 5W2H 全貌」</strong>：第 3 欄「實施方式」請務必以<strong>分期里程碑（第一階段/第二階段/第三階段）</strong>呈現時程與地點；第 4 欄「執行團隊」需寫明內部各組職掌與外部協力廠商分工；第 5 欄「所需經費」建議預留 5%~10% 緊急應變預備金。</p>
+                </div>
+
+                <div class="border-t pt-4 bg-purple-50 p-4 rounded-xl border border-purple-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="callGeminiExplain('行銷專案管理：WBS 工作分解、甘特圖時程、RACI 團隊分工與預算編列', 'ai-content-action', 'btn-word-action')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+                            <button id="btn-word-action" onclick="exportTheoryExplainWord('SOSTAC_A_行動計畫WBS甘特圖與RACI管理', 'theory-body-action', 'ai-content-action')" disabled class="opacity-50 cursor-not-allowed text-white bg-blue-600 font-bold hover:bg-blue-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm" title="請先生成深度解析與案例後即可下載 Word"><i class="fa-solid fa-file-word mr-2"></i>儲存成 WORD 檔下載</button>
+                        </div>
+                        <span class="text-[11px] text-purple-700 font-medium">*生成完成後即可一鍵匯出完整理論＋AI 實戰案例 Word 講義</span>
+                    </div>
                     <div id="ai-content-action" class="ai-content-box mt-3 markdown-body"></div>
                 </div>
             </div>
@@ -892,12 +1206,54 @@
 
     <div id="modal-control-pro" class="modal fixed inset-0 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="modal-content bg-white w-full max-w-4xl rounded-xl relative">
-            <button onclick="closeModal('modal-control-pro')" class="absolute top-4 right-4 text-2xl z-50"><i class="fa-solid fa-xmark"></i></button>
-            <div class="modal-body">
-                <h2 class="text-2xl font-bold mb-4 text-primary">績效管理 (Control)</h2>
-                <div class="mb-6"><h3 class="font-bold text-lg mb-2">平衡計分卡 (BSC)</h3><ul class="text-sm list-disc pl-4"><li>財務</li><li>顧客</li><li>內部流程</li><li>學習成長</li></ul></div>
-                <div class="border-t pt-4 bg-purple-50 p-4 rounded-lg">
-                    <button onclick="callGeminiExplain('行銷績效評估 (KPI & BSC)', 'ai-content-control')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded transition flex items-center mb-2"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+            <button onclick="closeModal('modal-control-pro')" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 text-2xl transition z-50"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="theory-body-control">
+                <div class="mb-5">
+                    <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">SOSTAC® — Control (績效控管、BSC 平衡計分卡與風險應變)</span>
+                    <h2 class="text-2xl font-bold text-primary mt-2">績效管理閉環：BSC 四大構面、行銷投資報酬 (ROI) 與 PDCA 風險控管</h2>
+                    <p class="text-sm text-slate-600 mt-1">沒有度量就沒有管理。Control 階段確保我們不會等到專案結束才發現失敗，而是透過領先指標即時監控、滾動修正，並預先準備好風險備案 (Contingency Plan)。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-2.5">
+                        <h3 class="font-bold text-base text-primary border-b pb-2"><i class="fa-solid fa-gauge-high mr-2 text-secondary"></i>1. 平衡計分卡 (BSC) 四大績效評估構面</h3>
+                        <ul class="space-y-2 text-slate-700 leading-relaxed">
+                            <li><strong class="text-primary">① 財務構面 (Financial)：</strong>總營收達成率、毛利率、<strong>ROI 行銷投資報酬率</strong> `[(營收×毛利率 - 行銷成本) / 行銷成本]`、<strong>ROAS 廣告投報率</strong> `(廣告帶來營收 / 廣告費)`。</li>
+                            <li><strong class="text-primary">② 顧客構面 (Customer)：</strong>新客獲取成本 (CAC)、顧客終身價值 (LTV，理想值 `LTV / CAC > 3`)、留存復購率、NPS 淨推薦值、心佔率。</li>
+                            <li><strong class="text-primary">③ 內部流程構面 (Internal Process)：</strong>各階段漏斗轉換率 (CTR / CVR)、準時交貨率、客訴平均回應與解決時效。</li>
+                            <li><strong class="text-primary">④ 學習與成長構面 (Learning &amp; Growth)：</strong>第一線人員認證通過率、第一方會員數據標籤累積量、SOP 知識庫建置完成度。</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-2.5">
+                        <h3 class="font-bold text-base text-primary border-b pb-2"><i class="fa-solid fa-triangle-exclamation mr-2 text-secondary"></i>2. 檢核頻率與 PDCA 風險應變計畫 (Plan B)</h3>
+                        <p>• <strong>領先指標 vs 落後指標雙軌監控：</strong></p>
+                        <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                            <li><strong>每日/每週監控（領先指標）：</strong>廣告點擊率、體驗報名人數、試用領取率；若低於預期 20% 立即啟動 A/B Test 更換素材。</li>
+                            <li><strong>每月/每季檢討（落後指標）：</strong>總營收、ROI、市佔率與品牌好感度調查。</li>
+                        </ul>
+                        <p class="pt-1">• <strong>三大常見商務企劃風險與應變備案：</strong></p>
+                        <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                            <li><strong>獲客轉換不如預期：</strong>啟動異業聯盟名單互換、調整首購體驗門檻或加碼舊客推薦獎勵。</li>
+                            <li><strong>線下活動天候/突發公關危機：</strong>備妥室內雨備場地或線上直播替代方案，建立 24 小時公關止血聲明 SOP。</li>
+                            <li><strong>產能超載或供應延遲：</strong>預先簽訂第二備援供應商，並設計分批預購出貨補償禮機制。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-secondary p-4 rounded-r-xl mb-6 text-xs">
+                    <h4 class="font-extrabold text-amber-900 text-sm mb-1"><i class="fa-solid fa-award mr-1.5"></i>TBSA 檢定評審高分心法</h4>
+                    <p class="text-amber-950">在 Step 5 第 1 欄「目的與效益」及模擬口試中，考官極常追問：<strong>「你花了 300 萬預算，預計帶來多少營收與 ROI？萬一活動初期成效不如預期怎麼辦？」</strong>只要能精準回答出<strong>量化 ROI 預估、每週領先指標檢核點與具體 Plan B 備案</strong>，就能在口試與書審脫穎而出！</p>
+                </div>
+
+                <div class="border-t pt-4 bg-purple-50 p-4 rounded-xl border border-purple-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="callGeminiExplain('行銷績效控管：BSC 平衡計分卡、ROI/LTV/CAC 指標與 PDCA 風險應變計畫', 'ai-content-control', 'btn-word-control')" class="text-white bg-purple-600 font-bold hover:bg-purple-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>生成深度解析與案例</button>
+                            <button id="btn-word-control" onclick="exportTheoryExplainWord('SOSTAC_C_KPI績效管理BSC與風險應變', 'theory-body-control', 'ai-content-control')" disabled class="opacity-50 cursor-not-allowed text-white bg-blue-600 font-bold hover:bg-blue-700 px-4 py-2 rounded-lg transition flex items-center text-sm shadow-sm" title="請先生成深度解析與案例後即可下載 Word"><i class="fa-solid fa-file-word mr-2"></i>儲存成 WORD 檔下載</button>
+                        </div>
+                        <span class="text-[11px] text-purple-700 font-medium">*生成完成後即可一鍵匯出完整理論＋AI 實戰案例 Word 講義</span>
+                    </div>
                     <div id="ai-content-control" class="ai-content-box mt-3 markdown-body"></div>
                 </div>
             </div>
@@ -1094,6 +1450,105 @@
         </div>
     </div>
 
+    <!-- ========================================== -->
+    <!-- 5. 五大產業實戰範例企劃選擇 Modal -->
+    <!-- ========================================== -->
+    <div id="modal-demo-samples" class="modal fixed inset-0 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="modal-content bg-white w-full max-w-4xl rounded-xl relative flex flex-col max-h-[90vh]">
+            <!-- Header -->
+            <div class="p-5 border-b border-slate-200 flex justify-between items-center gradient-header text-white rounded-t-xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400">
+                        <i class="fa-solid fa-lightbulb text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold">五大產業 TBSA 實戰範例庫</h2>
+                        <p class="text-xs text-slate-300">點擊任一產業即可自動帶入完整 Step 1 情報分析資料，並可直接接續測試 AI 跨表單連動生成與模擬口試</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-demo-samples')" class="text-slate-300 hover:text-red-400 text-2xl transition"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Sample Cards Grid -->
+            <div class="modal-body bg-slate-50 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 1. 零售業 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-amber-500 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800"><i class="fa-solid fa-store mr-1"></i>1. 零售業 (Retail)</span>
+                            <span class="text-[11px] text-slate-400 font-bold">預算：300 萬｜OMO 會員制</span>
+                        </div>
+                        <h3 class="font-bold text-primary text-base mb-1">「裸感生活圈」智慧無包裝永續選物店 OMO 行銷企劃</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">結合 RFID 智慧秤重結帳與 APP 減碳存摺，解決傳統無包裝商店結帳繁瑣與回購誘因不足的痛點，搶攻都會環保小家庭與 Z 世代客群。</p>
+                    </div>
+                    <button onclick="loadDemoSamplePlan('retail')" class="w-full py-2 bg-amber-50 hover:bg-secondary text-secondary hover:text-white border border-amber-300 hover:border-secondary rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-file-import"></i> 套用零售業範例
+                    </button>
+                </div>
+
+                <!-- 2. 餐飲業 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-amber-500 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-orange-100 text-orange-800"><i class="fa-solid fa-utensils mr-1"></i>2. 餐飲業 (F&amp;B)</span>
+                            <span class="text-[11px] text-slate-400 font-bold">預算：250 萬｜訂閱制週配</span>
+                        </div>
+                        <h3 class="font-bold text-primary text-base mb-1">「肌本食光」AI 營養配餐機能餐盒上班族訂閱企劃</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">針對科學園區與商辦大樓外食族，結合 LINE OA AI 營養師熱量分析與「商辦智取保溫櫃」免運團訂機制，突破外送平台高抽成瓶頸。</p>
+                    </div>
+                    <button onclick="loadDemoSamplePlan('fnb')" class="w-full py-2 bg-amber-50 hover:bg-secondary text-secondary hover:text-white border border-amber-300 hover:border-secondary rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-file-import"></i> 套用餐飲業範例
+                    </button>
+                </div>
+
+                <!-- 3. 服務業 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-amber-500 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-purple-100 text-purple-800"><i class="fa-solid fa-paw mr-1"></i>3. 服務業 (Service)</span>
+                            <span class="text-[11px] text-slate-400 font-bold">預算：200 萬｜高信任媒合</span>
+                        </div>
+                        <h3 class="font-bold text-primary text-base mb-1">「毛孩安心宅」認證到府寵保母與熟齡犬貓照護企劃</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">鎖定雙北與竹科養貓族及熟齡毛孩家庭，主打 100% 獸醫助理培訓認證保母、全程穿戴視訊回報與寵物照護責任險，解決外宿緊迫痛點。</p>
+                    </div>
+                    <button onclick="loadDemoSamplePlan('service')" class="w-full py-2 bg-amber-50 hover:bg-secondary text-secondary hover:text-white border border-amber-300 hover:border-secondary rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-file-import"></i> 套用服務業範例
+                    </button>
+                </div>
+
+                <!-- 4. 民宿業 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-amber-500 hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800"><i class="fa-solid fa-bed mr-1"></i>4. 民宿業 (Homestay)</span>
+                            <span class="text-[11px] text-slate-400 font-bold">預算：150 萬｜平日長宿專案</span>
+                        </div>
+                        <h3 class="font-bold text-primary text-base mb-1">「山海靜謐居」數位遊牧 Workation 與五感療癒民宿企劃</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">結合企業級高速網路人體工學工作艙與夜間頌缽芳療體驗，鎖定遠距工作者與新創團隊移地共識營，大幅拉升週一至週四平日住房率。</p>
+                    </div>
+                    <button onclick="loadDemoSamplePlan('homestay')" class="w-full py-2 bg-amber-50 hover:bg-secondary text-secondary hover:text-white border border-amber-300 hover:border-secondary rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-file-import"></i> 套用民宿業範例
+                    </button>
+                </div>
+
+                <!-- 5. 觀光業 -->
+                <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-amber-500 hover:shadow-md transition flex flex-col justify-between md:col-span-2">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800"><i class="fa-solid fa-train-subway mr-1"></i>5. 觀光業 (Tourism)</span>
+                            <span class="text-[11px] text-slate-400 font-bold">預算：600 萬｜ISO 低碳旅遊套票 × 企業 ESG 員旅</span>
+                        </div>
+                        <h3 class="font-bold text-primary text-base mb-1">「海風鐵道漫旅」東北角低碳電輔車與百年漁村夜光體驗觀光企劃</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-3">整合台鐵支線、E-bike 電輔單車、百年石頭屋海女說書導覽與夜間星空海味餐桌，同時搶攻日韓港澳自由行旅客與上市櫃企業 ESG 低碳員工旅遊市場。</p>
+                    </div>
+                    <button onclick="loadDemoSamplePlan('tourism')" class="w-full py-2 bg-amber-50 hover:bg-secondary text-secondary hover:text-white border border-amber-300 hover:border-secondary rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-file-import"></i> 套用觀光業範例
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Firebase SDK & Full-Stack SaaS Logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -1138,7 +1593,7 @@
         const CREATOR_EMAIL = "mindnodeai@gmail.com";
         let currentMemberProfile = null;
         let allMembersCache = [];
-        let pendingRegistrationData = null; // 暫存甫註冊之姓名與身份
+        let pendingRegistrationData = null;
 
         // 初始化日期區間預設值 (近 30 天)
         const todayStr = new Date().toISOString().split('T')[0];
@@ -1173,10 +1628,10 @@
                 regForm.classList.remove('hidden');
                 tabReg.className = "flex-1 py-2 text-sm font-bold rounded-md bg-white text-primary shadow-sm transition";
                 tabLogin.className = "flex-1 py-2 text-sm font-bold rounded-md text-slate-500 hover:text-primary transition";
-                spamBox.classList.remove('hidden'); // 首次註冊顯示垃圾郵件匣溫馨提醒
+                spamBox.classList.remove('hidden');
             } else if (mode === 'forgot') {
                 forgotForm.classList.remove('hidden');
-                spamBox.classList.remove('hidden'); // 忘記密碼顯示垃圾郵件匣溫馨提醒
+                spamBox.classList.remove('hidden');
             }
         };
 
@@ -2330,17 +2785,122 @@
             } catch (e) {}
         }
 
-        function loadDemoSamplePlan() {
-            document.getElementById('global_project_name').value = '2025 EcoLife 綠生活減碳點數生態圈行銷企劃';
-            document.getElementById('global_product_name').value = 'EcoLife 減碳生活 APP (主辦：永續發展聯盟 / 預算：500萬 / 限制：需整合線上遊戲化任務與線下商圈環保門市兌點)';
-            document.getElementById('f1_purpose').value = '解決民眾環保行為缺乏即時正向回饋的痛點，透過碳足跡數據化與點數變現機制，於首年達成 30 萬活躍會員下載與 1,000 家綠色特約門市串聯。';
-            document.getElementById('f1_title').value = '刷出你的綠實力！EcoLife 讓每一次減碳都變現';
-            document.getElementById('f1_competitor').value = '1. 環保集點 (政府平台)：公信力高但介面較傳統、合作兌換通路偏少。\n2. 品牌自建會員 APP (如超商環保杯折抵)：黏著度高但僅限單一通路，無法跨界累積碳資產。';
+        // --- 五大產業實戰範例資料庫 (零售 / 餐飲 / 服務 / 民宿 / 觀光) ---
+        const DEMO_SAMPLES_DATA = {
+            retail: {
+                label: '零售業',
+                global_project_name: '2026「裸感生活圈」智慧無包裝永續選物店 OMO 展店行銷企劃',
+                global_product_name: 'EcoBulk 裸感選物店 & 減碳存摺 APP (主辦：綠源零售集團 / 預算：300萬 / 限制：需串聯線上預訂自取與社區門市空瓶回流機制)',
+                f1_purpose: '解決傳統無包裝商店「手寫秤重結帳耗時、品項單一」痛點，導入 RFID 智慧感應容器與碳點數折現機制，首年達成單店月營收 180 萬、OMO 活躍會員 25,000 人及容器循環率 75%。',
+                f1_title: '買得剛好，地球更好！EcoBulk 智慧裸買讓減塑變簡單',
+                f1_competitor: '1. 傳統有機超市 (如里仁、聖德科斯)：門市多、信任度高，但仍以預包裝商品為主，缺乏裸買彈性。\n2. 獨立無包裝小店：理念鮮明但規模小、人工秤重效率低、價格偏高且缺乏數位會員生態。',
+                f1_ext_pol: '環境部擴大限塑政策與碳費開徵，並鼓勵零售通路提供循環容器借用與自備容器優惠補助。',
+                f1_ext_eco: '通膨下小家庭與單身族更重視「吃多少買多少」避免食材浪費，精準小份量採購需求上升。',
+                f1_ext_soc: '都會區雙薪小家庭與 Z 世代高度認同永續生活風格，追求兼具美學質感與環保價值的日常消費。',
+                f1_ext_tec: 'RFID 智慧容器感應扣重、IoT 自動定量分裝機與 LINE Mini App 電子碳存摺技術成熟。',
+                f1_consumer: '25-45 歲都會女性與小家庭主婦/主夫：常因超市大包裝放到過期感到罪惡，想自備容器卻怕忘記帶或結帳排隊太久。',
+                f1_industry: '台灣綠色有機與永續選物零售市場年複合成長率達 11%，OMO「線上下單定量分裝、下班門市快取」成為新零售關鍵成長引擎。',
+                f1_internal: '擁有台灣在地小農契作直供鏈（毛利較同業高 8%）、首間台北捷運共構概念店租約，以及母集團 5 萬名既有電商會員名單。'
+            },
+            fnb: {
+                label: '餐飲業',
+                global_project_name: '2026「肌本食光」AI 營養配餐機能餐盒上班族訂閱行銷企劃',
+                global_product_name: 'FitBox 肌本食光機能餐盒週訂閱服務 (主辦：鮮食科技餐飲 / 預算：250萬 / 限制：需降低外送平台抽成依賴、強化商辦大樓企業團訂)',
+                f1_purpose: '突破外送平台 32% 高抽成與午間送餐延遲瓶頸，透過「LINE AI 營養師配餐 + 商辦大廳智取保溫櫃」訂閱模式，半年內簽約 40 棟商辦據點、達成月穩定訂閱 35,000 盒與續訂率 65%。',
+                f1_title: '午餐不再隨便吃！肌本食光 AI 營養主廚為你的健康精準配餐',
+                f1_competitor: '1. 連鎖健康餐盒 (如隨主飡、Miss Energy)：門市多但尖峰排隊久、菜單固定易吃膩。\n2. 外送平台雲端廚房：選擇多但外送費貴、送達時間不穩且缺乏個人化營養追蹤。',
+                f1_ext_pol: '衛福部推動職場健康促進認證，企業補助員工健康飲食可列為 ESG 員工照護績效指標。',
+                f1_ext_eco: '外食便當均價突破 130-160 元，上班族對「包週/包月免運且單價更省」的訂閱制接受度大幅提高。',
+                f1_ext_soc: '健身增肌、減醣控卡與下午防昏沉飲食風氣普及，白領族群將健康餐視為日常自我投資。',
+                f1_ext_tec: 'LINE OA 串接體態目標 AI 菜單推薦、QR Code 商辦智取保溫櫃與中央廚房急速熟化鎖鮮技術。',
+                f1_consumer: '24-42 歲科技園區與商辦白領：午休僅 1 小時不想排隊或等外送，希望兼顧高蛋白低GI營養、口味多變且免湊免運門檻。',
+                f1_industry: '台灣健康機能餐飲市場規模突破百億，B2B2C 企業福委會團訂與定點智取模式正快速取代高成本單點外送。',
+                f1_internal: '具備 HACCP 認證中央廚房（日產能 5,000 盒）、2 位駐點高考營養師研發團隊，以及 15 台自有物聯網智取保溫櫃設備。'
+            },
+            service: {
+                label: '服務業',
+                global_project_name: '2026「毛孩安心宅」認證到府寵保母與熟齡犬貓照護服務企劃',
+                global_product_name: 'PawCare 毛孩安心宅到府照護媒合平台 (主辦：寵愛生活服務股份有限公司 / 預算：200萬 / 限制：首波鎖定雙北與新竹都會區，需建立高信任審核與保險機制)',
+                f1_purpose: '解決貓咪與熟齡犬不適應外宿寵物旅館之焦慮痛點，以「100% 獸醫助理培訓認證保母 + 全程視訊紀錄 + 國泰寵物照護責任險」建立差異化信任，首年媒合 18,000 服務趟次、飼主五星好評率達 96%。',
+                f1_title: '出遠門免送宿！毛孩安心宅，把專業獸醫級保母請到家',
+                f1_competitor: '1. 傳統寵物旅館：需關籠或陌生環境混養，貓咪與高齡犬極易產生緊迫拒食。\n2. 一般兼職媒合平台 (如 Fluv 毛小愛、臉書社團個人保母)：價格彈性但保母素質參差、缺乏醫療照護能力與標準理賠機制。',
+                f1_ext_pol: '農業部動保司強化特定寵物業管理與寵物服務定型化契約規範，合法合規與保險保障成為飼主首選門檻。',
+                f1_ext_eco: '少子化下「寵物家人化」消費力強勁，飼主對高齡毛孩醫療照護與高品質代養服務價格敏感度低。',
+                f1_ext_soc: '出國旅遊與商務出差完全復甦，且家犬貓平均壽命延長，需定時餵藥、皮下點滴之熟齡毛孩比例逾 35%。',
+                f1_ext_tec: '保母穿戴式第一人稱視訊回報、智慧電子門鎖一次性臨時密碼授權與 APP 即時健康日誌推播。',
+                f1_consumer: '28-50 歲雙北與竹科養貓族、多寵家庭及熟齡毛孩飼主：最擔心陌生人進屋的居家安全，以及毛孩突發身體不適保母不會處理。',
+                f1_industry: '台灣寵物產業年產值突破 600 億元，其中「到府寵物照護與銀髮毛孩長照」為成長最快的高毛利藍海服務細分市場。',
+                f1_internal: '與雙北 30 家動物醫院建立轉介合作、擁有獸醫師顧問群編製之保母認證課程，以及平台專屬雙重實名良民證審核系統。'
+            },
+            homestay: {
+                label: '民宿業',
+                global_project_name: '2026「山海靜謐居」數位遊牧 Workation 與五感療癒民宿品牌企劃',
+                global_product_name: ' HavenStay 山海靜謐居特色民宿 (主辦：花蓮/宜蘭慢活旅宿經營團隊 / 預算：150萬 / 限制：共12間海景房，需將平日週一至週四住房率由25%提升至65%)',
+                f1_purpose: '扭轉國旅民宿「週末爆滿、平日空置」之營收結構失衡，結合高速網路人體工學工作艙與夜間頌缽芳療體驗，打造全台首間「Workation 移地辦公 × 身心修復」主題民宿，首年平日平均住房率達 65%、長住專案佔比達 40%。',
+                f1_title: '換個看海的辦公桌！山海靜謐居，讓靈感與身心一起深呼吸',
+                f1_competitor: '1. 一般網美打卡民宿：裝潢吸睛但缺乏舒適辦公桌椅與穩定網速，難以吸引平日多天數續住。\n2. 大型五星渡假飯店：設施完善但房價高昂、親子團客吵雜，缺乏靜謐專注氛圍與在地深度溫度。',
+                f1_ext_pol: '政府推動台灣成為亞洲數位遊牧（Digital Nomad）友善據點並開放數位遊牧簽證，地方觀光局亦補助平日長宿推廣。',
+                f1_ext_eco: '國旅單晚高房價引發消費者反感，旅客轉向追求「平日連住高CP值、深度慢活、具身心附加價值」的住宿方案。',
+                f1_ext_soc: '混合辦公（Hybrid Work）、自由接案創作者與新創團隊小型 Off-site 策略共識營需求快速崛起，現代人高壓失眠亦帶動療癒旅遊熱潮。',
+                f1_ext_tec: '全館 Wi-Fi 7 企業級專線網路、升降桌與 27 吋外接螢幕房型配置、官網直訂動態連住折扣引擎（免除 OTA 15% 佣金）。',
+                f1_consumer: '26-45 歲遠距科技人、自媒體創作者與 10-20 人新創團隊：渴望逃離都市水泥叢林，需要白天能高效視訊開會、晚上能徹底放鬆助眠的空間。',
+                f1_industry: '全球 Workation（工作兼渡假）與 Wellness Tourism（健康療癒旅遊）雙雙呈現雙位數成長，主題化分眾經營是特色民宿擺脫價格戰唯一出路。',
+                f1_internal: '坐擁第一排太平洋海景與獨立玻璃會議交誼廳、主理人具備國際芳療與頌缽音療師證照，並與在地有機茶莊及私廚長期合作。'
+            },
+            tourism: {
+                label: '觀光業',
+                global_project_name: '2026「海風鐵道漫旅」東北角低碳電輔車與百年漁村夜光體驗觀光企劃',
+                global_product_name: '海風鐵道低碳深度一日/二日遊套票 (主辦：區域觀光發展協會 × 在地創生團隊 / 預算：600萬 / 限制：需符合ISO低碳旅遊碳足跡計算，兼顧自由行外國客與企業ESG員旅)',
+                f1_purpose: '改善傳統海岸觀光「走馬看花半日遊、留客率與客單價偏低」困境，整合鐵道支線、電輔單車、百年石頭屋海女導覽與夜間星空海味餐桌，全年吸引 45,000 名國內外旅客購買套票，帶動在地商圈周邊產值 8,000 萬元。',
+                f1_title: '乘著海風慢騎百年漁村！一場零碳排的東北角山海夜光奇遇',
+                f1_competitor: '1. 傳統遊覽車一日團：價格低廉但行程趕、碳排高、僅停靠大型休息站，不符合企業 ESG 採購標準。\n2. 熱門老街商圈 (如九份、十分)：人潮過度擁擠同質性高，深度自由行旅客渴望尋找更私密在地的秘境體驗。',
+                f1_ext_pol: '交通部觀光署全力推動永續綠色觀光與國際旅客來台獎勵，上市櫃企業舉辦員工旅遊亦需納入 ESG 減碳與地方創生指標。',
+                f1_ext_eco: '日韓與港澳星馬來台自由行旅客偏好購買 Klook/KKday 一站式交通＋文化體驗套票，企業福委會對高品質低碳包團預算充裕。',
+                f1_ext_soc: '後疫情時代旅客重視「在地真實文化連結（Authenticity）」與戶外輕運動（E-bike 電輔車不費力即可看山看海），夜間經濟能有效延長停留時間。',
+                f1_ext_tec: '中英日韓四語 AI 語音導覽電子護照、NFC 景點感應集章兌換在地小店優惠、每張套票自動產出個人/企業減碳證明書。',
+                f1_consumer: '1. B2C 國內外質感自由行旅客（22-45歲）：喜歡拍照出片、輕鬆騎行與品嚐產地直送海鮮，討厭交通轉乘麻煩。\n2. B2B 企業福委會/永續部門：急需有碳足跡數據佐證且員工滿意度高的 ESG 員旅方案。',
+                f1_industry: '永續低碳旅遊與「白晝戶外漫遊＋夜間沉浸餐桌」的全時段體驗設計，已成亞太區深度文化觀光最具爆發力的商業模式。',
+                f1_internal: '已取得台鐵支線套票聯名授權、擁有 120 台全新電輔單車車隊、12 位培訓完成之在地漁村文化說書人與海女長輩團隊。'
+            }
+        };
+
+        function loadDemoSamplePlan(sampleKey = 'retail') {
+            const sample = DEMO_SAMPLES_DATA[sampleKey] || DEMO_SAMPLES_DATA.retail;
+
+            // 先清空表單所有舊欄位，避免前一份企劃的 Step 2~5 殘留資料混淆
+            const allIds = [
+                'global_project_name', 'global_product_name',
+                'f1_purpose', 'f1_title', 'f1_competitor', 'f1_ext_pol', 'f1_ext_eco', 'f1_ext_soc', 'f1_ext_tec', 'f1_consumer', 'f1_industry', 'f1_internal',
+                'f2_s', 'f2_w', 'f2_o', 'f2_t', 'f2_so', 'f2_wo', 'f2_st', 'f2_wt', 'f2_countermeasures', 'f2_strat_goal', 'f2_outcome_goal', 'f2_obstacle',
+                'f3_seg_a_name', 'f3_seg_a_var', 'f3_seg_a_jtbd', 'f3_seg_a_demo', 'f3_seg_b_name', 'f3_seg_b_var', 'f3_seg_b_jtbd', 'f3_seg_b_demo', 'f3_seg_c_name', 'f3_seg_c_var', 'f3_seg_c_jtbd', 'f3_seg_c_demo', 'f3_target', 'f3_features', 'f3_positioning_pain', 'f3_positioning_gain', 'f3_statement',
+                'f4_product', 'f4_price', 'f4_place', 'f4_promotion', 'f4_people', 'f4_process', 'f4_physical', 'f4_a_act', 'f4_a_goal', 'f4_a_budget', 'f4_i_act', 'f4_i_goal', 'f4_i_budget', 'f4_d_act', 'f4_d_goal', 'f4_d_budget', 'f4_act_act', 'f4_act_goal', 'f4_act_budget', 'f4_s_act', 'f4_s_goal', 'f4_s_budget',
+                'f5_why', 'f5_what', 'f5_how', 'f5_who', 'f5_cost'
+            ];
+            allIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+
+            // 填入所選產業的完整 Step 1 情報分析與專案背景設定
+            Object.keys(sample).forEach(key => {
+                if (key === 'label') return;
+                const el = document.getElementById(key);
+                if (el) el.value = sample[key];
+            });
+
             updateAllTitles();
             renderForm1();
-            saveDraftToLocal();
-            updateStepCompletionDots();
-            showToast('已載入範例企劃案！您可直接點擊左側「生成此表單初稿」體驗 AI 全案規劃。', 'success');
+            renderForm2();
+            renderForm3();
+            renderForm4();
+            renderForm5();
+            switchTab(1);
+            closeModal('modal-demo-samples');
+
+            if (window.recordUserActivity) {
+                window.recordUserActivity(`載入【${sample.label}】實戰範例：《${sample.global_project_name}》`);
+            }
+            showToast(`已成功載入【${sample.label}】範例！您可檢視 Step 1 完整情報，或切換至 Step 2~5 體驗 AI 連動生成。`, 'success');
         }
 
         function updateAllTitles() {
@@ -2521,48 +3081,133 @@
         }
         window.callGeminiAPI = callGeminiAPI;
 
-        // Explain Modal Content
-        async function callGeminiExplain(topic, outputId) {
-            const btn = document.querySelector(`button[onclick="callGeminiExplain('${topic}', '${outputId}')"]`);
-            if(!btn) return;
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>AI 思考中...';
-            btn.classList.add('ai-generating'); btn.disabled = true;
+        // Explain Modal Content & Export to Word
+        async function callGeminiExplain(topic, outputId, wordBtnId) {
             const div = document.getElementById(outputId);
-            div.innerHTML = '<p class="text-gray-500 animate-pulse">正在生成深度解析與案例...</p>';
+            const btn = div?.parentElement?.querySelector('button[onclick^="callGeminiExplain"]');
+            const wordBtn = wordBtnId ? document.getElementById(wordBtnId) : null;
+            if(!btn || !div) return;
+
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>AI 深度撰寫中...';
+            btn.classList.add('ai-generating'); btn.disabled = true;
+            div.innerHTML = '<p class="text-purple-700 font-bold animate-pulse py-4">正在由 TONY 老師 AI 顧問生成 SOSTAC® 深度理論解析、企業實戰案例與 TBSA 高分答題示範...</p>';
+
             try {
-                const apiKey = localStorage.getItem('gemini_api_key');
+                const apiKey = (localStorage.getItem('gemini_api_key') || '').trim();
                 if(!apiKey) { 
+                    div.innerHTML = '';
                     showToast('請先輸入 API Key', 'error'); 
                     openModal('modal-api-settings'); 
                     return; 
                 }
+
+                const currentProj = document.getElementById('global_project_name')?.value?.trim() || '';
+                const currentProd = document.getElementById('global_product_name')?.value?.trim() || '';
+                const projectLinkHint = currentProj
+                    ? `\n此外，學生目前正在撰寫的企劃案為「${currentProj}（商品/服務：${currentProd}）」，請在第 4 部分特別針對該企劃主題示範如何直接套用此理論！`
+                    : `\n此外，請在第 4 部分提供一個可直接套用於 TBSA 商務企劃檢定表單的高分填寫範例句型與檢核重點。`;
                 
-                // Optimized Prompt for Teaching
-                const prompt = `你是 TONY 老師，一位擁有 20 年經驗的行銷總監與資深顧問。請深入講解 '${topic}' 這個行銷理論。
-                
-                Format Requirements:
-                1. Use structured HTML tags: <h3> for section titles, <h4> for subsections, <p> for paragraphs, <ul>/<li> for lists.
-                2. Do NOT use markdown code blocks. Return raw HTML.
-                3. Output MUST be in Traditional Chinese (繁體中文).
-                
-                Content Structure:
-                1. <h3>理論精髓 (Deep Dive)</h3>: Define the concept clearly.
-                2. <h3>策略意涵 (Strategic Value)</h3>: Why is it critical for business?
-                3. <h3>實戰案例 (Real-world Case)</h3>: Use a modern, specific example (e.g., Tesla, Netflix, Gogoro) to illustrate.`;
+                const prompt = `你是 TONY 楊文澤老師，擁有 20 年上市公司品牌行銷總監與 TBSA 商務企劃進階檢定輔導顧問經驗。請針對「${topic}」撰寫一份結構嚴謹、內容紮實且可直接匯出作為學習講義的深度教學解析。
+                ${projectLinkHint}
+
+                格式規範：
+                1. 請直接使用乾淨的 HTML 標籤排版：<h3> 作為大標題、<h4> 作為次標題、<p> 作為段落、<ul> 與 <li> 作為條列重點、<strong> 標示關鍵術語。
+                2. 嚴禁使用 markdown 程式碼區塊標記，請直接回傳純 HTML 標籤內容。
+                3. 全文必須使用專業繁體中文 (Traditional Chinese)。
+
+                內容必須包含以下四大完整章節：
+                1. <h3>一、SOSTAC® 理論核心精髓與邏輯定位</h3>：深入剖析該理論的核心架構、各維度間的因果連動關係，以及它在整體商務企劃書中扮演的角色。
+                2. <h3>二、總監級策略意涵與常見企劃盲點</h3>：點出企業實務與學生寫企劃案時最常犯的 3 個誤區，以及如何轉化為具說服力的策略洞察。
+                3. <h3>三、國內外標竿企業實戰案例拆解</h3>：挑選一個具體且具代表性的知名品牌案例（如全家便利商店、星巴克、Gogoro、全聯、Netflix 或台灣在地創新品牌），逐項拆解其如何運用此理論創造商業勝局（需含具體作法與成效邏輯）。
+                4. <h3>四、TBSA 進階檢定表單高分實戰套用示範</h3>：提供具體的表單撰寫結構模板或結合當前企劃主題的實戰示範。`;
 
                 const result = await callGeminiAPI(prompt, false, false); 
                 if (result) {
-                    div.innerHTML = result.replace(/```html/g, '').replace(/```/g, '').trim();
-                    showToast('解析生成完成！', 'success');
+                    div.innerHTML = result.replace(/HTML/gi, (m, offset, str) => m).trim();
+                    if (wordBtn) {
+                        wordBtn.disabled = false;
+                        wordBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                        wordBtn.title = '點擊下載完整理論與 AI 深度解析案例 Word 講義';
+                    }
+                    showToast('深度解析與案例生成完成！現在可點擊「儲存成 WORD 檔下載」', 'success');
+                    if (window.recordUserActivity) window.recordUserActivity(`生成 SOSTAC® 深度解析與案例：${topic}`);
                 }
             } catch (error) { 
-                div.innerHTML = '<p class="text-red-500">發生錯誤。</p>'; 
+                div.innerHTML = '<p class="text-red-500">發生錯誤，請確認 API Key 或網路連線。</p>'; 
             } finally { 
                 btn.innerHTML = originalText; 
                 btn.classList.remove('ai-generating'); 
                 btn.disabled = false; 
             }
+        }
+
+        function exportTheoryExplainWord(docTitle, theoryBodyId, aiOutputId) {
+            const aiDiv = document.getElementById(aiOutputId);
+            const theoryDiv = document.getElementById(theoryBodyId);
+            if (!aiDiv || !aiDiv.innerText.trim() || aiDiv.innerText.includes('正在由 TONY 老師')) {
+                showToast('請先點擊「生成深度解析與案例」，完成後即可下載 Word 檔！', 'error');
+                return;
+            }
+
+            let staticTheoryHtml = '';
+            if (theoryDiv) {
+                const clone = theoryDiv.cloneNode(true);
+                const bottomActionBox = clone.querySelector('.border-t.pt-4.bg-purple-50');
+                if (bottomActionBox) bottomActionBox.remove();
+                staticTheoryHtml = clone.innerHTML;
+            }
+
+            const nowDate = new Date().toLocaleDateString('zh-TW');
+            const projName = document.getElementById('global_project_name')?.value?.trim() || '通用商務企劃實戰';
+
+            const preHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head>
+                <meta charset='utf-8'>
+                <title>${docTitle}</title>
+                <style>
+                    body { font-family: 'Microsoft JhengHei', 'Noto Sans TC', sans-serif; color: #1e293b; line-height: 1.75; padding: 24px; font-size: 11pt; }
+                    .doc-banner { border-bottom: 3px solid #0f172a; padding-bottom: 12px; margin-bottom: 20px; }
+                    .doc-tag { color: #b45309; font-weight: bold; font-size: 10pt; }
+                    h1 { font-size: 18pt; color: #0f172a; margin: 6px 0; }
+                    h2 { font-size: 15pt; color: #0f172a; border-left: 5px solid #b45309; padding-left: 10px; margin-top: 22px; margin-bottom: 10px; }
+                    h3 { font-size: 13.5pt; color: #b45309; border-bottom: 1px solid #fed7aa; padding-bottom: 4px; margin-top: 18px; margin-bottom: 8px; }
+                    h4 { font-size: 11.5pt; color: #1e3a8a; margin-top: 14px; margin-bottom: 6px; }
+                    p { margin: 8px 0; text-align: justify; }
+                    ul { margin: 8px 0 12px 22px; }
+                    li { margin-bottom: 5px; }
+                    strong { color: #0f172a; }
+                    .section-divider { margin: 26px 0; border-top: 2px dashed #cbd5e1; padding-top: 16px; }
+                    .footer-note { margin-top: 32px; border-top: 1px solid #cbd5e1; padding-top: 10px; font-size: 9pt; color: #64748b; text-align: center; }
+                </style>
+            </head>
+            <body>
+                <div class="doc-banner">
+                    <div class="doc-tag">TONY STUDIO | TBSA 商務企劃能力進階檢定實戰系統</div>
+                    <h1>${docTitle.replace(/_/g, ' — ')}</h1>
+                    <p style="font-size:9.5pt;color:#475569;margin:4px 0 0 0;">匯出日期：${nowDate} ｜ 關聯企劃案：${escapeHtml(projName)}</p>
+                </div>
+                <h2>第一部分：SOSTAC® 核心理論架構與檢定高分心法</h2>
+                <div>${staticTheoryHtml}</div>
+                <div class="section-divider">
+                    <h2>第二部分：TONY 老師 AI 深度解析與標竿實戰案例</h2>
+                    <div>${aiDiv.innerHTML}</div>
+                </div>
+                <div class="footer-note">© TONY STUDIO 楊文澤老師設計 ｜ TBSA 商務企劃能力進階檢定實戰講義</div>
+            </body></html>`;
+
+            const blob = new Blob(['\ufeff', preHtml], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${docTitle}_${new Date().toISOString().slice(0, 10)}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('已成功儲存並下載 WORD 講義檔！', 'success');
+            if (window.recordUserActivity) window.recordUserActivity(`匯出 SOSTAC® 深度解析 Word 講義：${docTitle}`);
         }
 
         function cleanJSON(text) {
